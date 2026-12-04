@@ -95,8 +95,11 @@ O projeto não usa frameworks nem precisa de instalação.
 
 ```
 Viver-Bem/
-├── index.html      # Página completa (HTML, CSS e JavaScript)
-├── imagens/        # Fotos usadas no site
+├── index.html        # Página principal (HTML e CSS)
+├── app.js            # JavaScript da página
+├── privacidade.html  # Política de Privacidade
+├── fontes/           # Fontes hospedadas no próprio site
+├── imagens/          # Fotos usadas no site
 └── README.md       # Este arquivo
 ```
 
@@ -109,7 +112,7 @@ Viver-Bem/
 1. Baixe o projeto em **Code → Download ZIP** e descompacte.
 2. Abra o arquivo `index.html` no navegador.
 
-> Mantenha a pasta `imagens` sempre ao lado do `index.html`, para as fotos aparecerem.
+> Mantenha as pastas `imagens` e `fontes` e o `app.js` sempre ao lado do `index.html`.
 
 ## 👨‍💻 Equipe
 

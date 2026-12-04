@@ -5,18 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Política de Privacidade – Viver Bem</title>
   <meta name="description" content="Política de Privacidade do site Viver Bem, conforme a LGPD.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'">
+  <!-- O hash em script-src libera so o script inline do fim da pagina: se mudar esse script, recalcule o hash. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'sha256-bQAQoQV3uDpYj6rKrbZ40gKeSWKc/hmCheR+553D26I='; base-uri 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%232d5a3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 29V14'/%3E%3Cpath d='M16 19c-6 0-10-4-10-10 6 0 10 4 10 10z'/%3E%3Cpath d='M16 14c0-6 4-10 10-10 0 6-4 10-10 10z'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap">
+  <link rel="stylesheet" href="fontes/fontes.css">
   <style>
     :root {
       --papel: #f4eee2; --cartao: #fbf8f2; --tinta: #1d2620; --tinta-2: #4f554b; --linha: rgba(29, 38, 32, .18);
       --verde: #2d5a3d; --terracota: #a8431f;
       --serif: "Literata", Georgia, serif; --sans: "Atkinson Hyperlegible", Verdana, Arial, sans-serif;
-      --base: 20px;
+      --base: 125%;
       --ease-saida: cubic-bezier(.22, 1, .36, 1); --ease-meio: cubic-bezier(.65, 0, .35, 1);
     }
     @view-transition { navigation: auto; }
@@ -80,7 +79,7 @@
       <p>As mensagens que recebemos são usadas <strong>exclusivamente para responder ao seu contato</strong>. Não vendemos, alugamos nem compartilhamos esses dados com terceiros.</p>
 
       <h2><span>3</span>Cookies e armazenamento</h2>
-      <p>Este site <strong>não utiliza cookies de rastreamento, análise ou publicidade</strong>. O tamanho de letra que você escolhe fica salvo apenas no seu navegador, para a próxima visita. As fontes de texto são carregadas do Google Fonts apenas para exibição.</p>
+      <p>Este site <strong>não utiliza cookies de rastreamento, análise ou publicidade</strong>. O tamanho de letra que você escolhe fica salvo apenas no seu navegador, para a próxima visita. As fontes de texto ficam no próprio site: nenhum serviço de terceiros é acionado quando você visita a página.</p>
 
       <h2><span>4</span>Seus direitos (LGPD)</h2>
       <p>Você pode, a qualquer momento, solicitar acesso, correção ou exclusão dos dados que nos enviou por e-mail, além de retirar o consentimento. Para isso, use o contato abaixo.</p>
@@ -91,6 +90,6 @@
 
     <footer>© <span id="ano"></span> Viver Bem · Eliton de Sousa Pereira e Guilherme Landin</footer>
   </div>
-  <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
+  <script>try { const t = Number(localStorage.getItem('viverbem-letra')); if (t >= 16 && t <= 28) document.documentElement.style.setProperty('--base', t / 16 * 100 + '%'); } catch {} document.getElementById('ano').textContent = new Date().getFullYear();</script>
 </body>
 </html>

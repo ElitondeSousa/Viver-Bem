@@ -7,7 +7,8 @@
   <meta name="description" content="Projeto extensionista com orientações de saúde e cuidado para a terceira idade.">
 
   <!-- Seguranca: CSP e Referrer-Policy (o possivel em site estatico; HSTS/X-Frame-Options dependem de header HTTP no servidor) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'">
+  <!-- O hash em script-src libera so o script inline do <body>: se mudar esse script, recalcule o hash. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%232d5a3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 29V14'/%3E%3Cpath d='M16 19c-6 0-10-4-10-10 6 0 10 4 10 10z'/%3E%3Cpath d='M16 14c0-6 4-10 10-10 0 6-4 10-10 10z'/%3E%3C/svg%3E">
@@ -15,11 +16,8 @@
   <!-- A foto do topo carrega com prioridade -->
   <link rel="preload" as="image" href="imagens/cuidadora.webp" fetchpriority="high">
 
-  <!-- Fontes: Atkinson Hyperlegible (criada para baixa visao) no texto, Literata nos titulos -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap"></noscript>
+  <!-- Fontes: Atkinson Hyperlegible (criada para baixa visao) no texto, Literata nos titulos. Hospedadas no proprio site. -->
+  <link rel="stylesheet" href="fontes/fontes.css">
 
   <style>
     /* =========================================================
@@ -43,7 +41,7 @@
 
       --serif: "Literata", Georgia, "Times New Roman", serif;
       --sans: "Atkinson Hyperlegible", Verdana, Arial, sans-serif;
-      --base: 20px;
+      --base: 125%;
 
       --r-p: 6px;
       --r-g: 14px;
@@ -192,8 +190,6 @@
        ========================================================= */
     .hero { padding: clamp(40px, 7vw, 96px) 0 clamp(48px, 6vw, 80px); }
     .hero-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
-    .sobrelinha { color: var(--tinta-2); font-size: .95rem; margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
-    .sobrelinha::before { content: ""; width: 40px; height: 1px; background: var(--tinta); }
 
     .hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.7rem); line-height: 1.02; letter-spacing: -.028em; margin-bottom: 40px; }
     .hero h1 em { font-style: italic; color: var(--verde); font-weight: 400; }
@@ -463,6 +459,8 @@
     textarea { resize: vertical; }
     .campo-erro input, .campo-erro textarea { border-color: var(--alerta); animation: tremer 360ms cubic-bezier(.36, .07, .19, .97); }
     @keyframes tremer { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+    .msg-erro { display: none; margin-top: 6px; color: var(--alerta); font-weight: 700; }
+    .campo-erro .msg-erro { display: block; }
     .nota-form { font-size: .88rem; color: var(--tinta-2); }
 
     /* Rodapé */
@@ -991,10 +989,12 @@
             <div>
               <label for="nome">Seu nome</label>
               <input id="nome" name="nome" type="text" autocomplete="name" required>
+              <p class="msg-erro" id="erro-nome">Escreva o seu nome.</p>
             </div>
             <div>
               <label for="retorno">Telefone ou e-mail para resposta</label>
               <input id="retorno" name="retorno" type="text" required>
+              <p class="msg-erro" id="erro-retorno">Escreva um telefone ou e-mail para a resposta.</p>
             </div>
             <div>
               <label for="assunto">Assunto</label>
@@ -1008,6 +1008,7 @@
             <div>
               <label for="mensagem">Mensagem</label>
               <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+              <p class="msg-erro" id="erro-mensagem">Escreva a sua mensagem.</p>
             </div>
             <button type="submit" class="btn btn-verde">Escrever e-mail <svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></button>
             <p class="nota-form">Nada é guardado neste site. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
@@ -1040,225 +1041,6 @@
   <button class="voltar-topo" id="voltarTopo" aria-label="Voltar ao topo"><svg class="ic" aria-hidden="true"><use href="#i-cima"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use id="toastIcone" href="#i-ok"/></svg><span id="toastTexto"></span></div>
 
-  <script>
-    // TROQUE pelo e-mail real do projeto: é para ele que o formulário escreve.
-    const EMAIL_CONTATO = 'contato@viverbem.exemplo';
-
-    const raiz = document.documentElement;
-    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    // ---------- Tamanho da letra (lembrado entre visitas) ----------
-    let tamanho = Number(localStorage.getItem('viverbem-letra')) || 20;
-    const aplicarLetra = () => {
-      raiz.style.setProperty('--base', tamanho + 'px');
-      localStorage.setItem('viverbem-letra', tamanho);
-      window.dispatchEvent(new Event('letra'));
-    };
-    aplicarLetra();
-    document.getElementById('aumentar').onclick = () => { if (tamanho < 28) { tamanho += 2; aplicarLetra(); } };
-    document.getElementById('diminuir').onclick = () => { if (tamanho > 16) { tamanho -= 2; aplicarLetra(); } };
-
-    // ---------- Menu no celular ----------
-    const menu = document.getElementById('menu');
-    const menuBtn = document.getElementById('menuBtn');
-    const fecharMenu = () => { menu.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Abrir menu'); };
-    menuBtn.onclick = () => {
-      const aberto = menu.classList.toggle('aberto');
-      menuBtn.setAttribute('aria-expanded', aberto);
-      menuBtn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
-    };
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', fecharMenu));
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('aberto')) { fecharMenu(); menuBtn.focus(); } });
-
-    // ---------- Rolagem: borda do topo e botão voltar ----------
-    const voltarTopo = document.getElementById('voltarTopo');
-    const aoRolar = () => {
-      const y = window.scrollY;
-      raiz.classList.toggle('rolou', y > 8);
-      voltarTopo.classList.toggle('mostrar', y > 900);
-    };
-    window.addEventListener('scroll', aoRolar, { passive: true });
-    aoRolar();
-    voltarTopo.onclick = () => { window.scrollTo({ top: 0, behavior: semMovimento ? 'auto' : 'smooth' }); document.querySelector('.marca').focus({ preventScroll: true }); };
-
-    // ---------- Título do topo entra linha a linha ----------
-    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('heroGrade').classList.add('hero-pronto')));
-
-    // ---------- Vídeo do topo: troca de cena, pausa, fora da tela ----------
-    const filme = document.getElementById('filme');
-    if (filme) {
-      const cenas = [...filme.querySelectorAll('.cena')];
-      const barras = [...filme.querySelectorAll('.filme-barras button')];
-      const btnPlay = document.getElementById('filmePlay');
-      const status = document.getElementById('filmeStatus');
-      let atual = 0;
-      let pausado = false;
-
-      const mostrar = i => {
-        const n = (i + cenas.length) % cenas.length;
-        cenas.forEach((c, j) => {
-          c.classList.toggle('saindo', j === atual && j !== n);
-          c.classList.toggle('ativa', j === n);
-          if (j === n) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
-        });
-        barras.forEach((b, j) => {
-          b.classList.remove('ativa');
-          b.classList.toggle('feita', j < n);
-          if (j === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
-        });
-        void barras[n].offsetWidth; // reinicia a barra de progresso
-        barras[n].classList.add('ativa');
-        atual = n;
-        status.textContent = `Cena ${n + 1} de ${cenas.length} · ${cenas[n].dataset.tema}`;
-      };
-
-      const definirPausa = valor => {
-        pausado = valor;
-        filme.classList.toggle('pausado', pausado);
-        btnPlay.setAttribute('aria-label', pausado ? 'Continuar o vídeo' : 'Pausar o vídeo');
-        btnPlay.querySelector('use').setAttribute('href', pausado ? '#i-play' : '#i-pausa');
-        document.getElementById('filmePlayTexto').textContent = pausado ? 'Continuar' : 'Pausar';
-      };
-
-      filme.addEventListener('animationend', e => { if (e.animationName === 'encher') mostrar(atual + 1); });
-      barras.forEach((b, j) => b.addEventListener('click', () => mostrar(j)));
-      document.getElementById('filmeAnt').onclick = () => mostrar(atual - 1);
-      document.getElementById('filmeProx').onclick = () => mostrar(atual + 1);
-      btnPlay.onclick = () => definirPausa(!pausado);
-
-      // Para sozinho quando sai da tela ou quando a aba fica escondida
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(([e]) => filme.classList.toggle('fora', !e.isIntersecting)).observe(filme);
-      }
-      document.addEventListener('visibilitychange', () => filme.classList.toggle('oculto', document.hidden));
-
-      // Quem pediu menos movimento: sem reprodução automática, só as setas
-      if (semMovimento) btnPlay.hidden = true;
-    }
-
-    // ---------- Revelar blocos ao rolar (uma vez) ----------
-    const revelaveis = document.querySelectorAll('[data-revelar], [data-foto]');
-    if ('IntersectionObserver' in window && !semMovimento) {
-      const obs = new IntersectionObserver(entradas => {
-        entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); } });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
-      revelaveis.forEach(el => obs.observe(el));
-    } else {
-      revelaveis.forEach(el => el.classList.add('visivel'));
-    }
-
-    // ---------- Menu marca a seção atual ----------
-    const linksMenu = [...menu.querySelectorAll('a')];
-    if ('IntersectionObserver' in window) {
-      const spy = new IntersectionObserver(entradas => {
-        entradas.forEach(e => {
-          if (!e.isIntersecting) return;
-          linksMenu.forEach(a => {
-            const atual = a.getAttribute('href') === '#' + e.target.id;
-            a.classList.toggle('atual', atual);
-            if (atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-          });
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      linksMenu.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
-    }
-
-    // ---------- Abas de cuidados com indicador deslizante ----------
-    const lista = document.querySelector('.abas-lista');
-    const abas = [...lista.querySelectorAll('[role="tab"]')];
-    const indicador = lista.querySelector('.abas-indicador');
-    const paineis = abas.map(a => document.getElementById(a.getAttribute('aria-controls')));
-    const moverIndicador = aba => {
-      indicador.style.width = aba.offsetWidth + 'px';
-      indicador.style.transform = `translateX(${aba.offsetLeft}px)`;
-    };
-    const selecionar = (i, focar) => {
-      abas.forEach((a, j) => {
-        const sel = i === j;
-        a.setAttribute('aria-selected', sel);
-        a.tabIndex = sel ? 0 : -1;
-        paineis[j].hidden = !sel;
-      });
-      paineis[i].classList.remove('entrando');
-      void paineis[i].offsetWidth;
-      paineis[i].classList.add('entrando');
-      moverIndicador(abas[i]);
-      if (focar) abas[i].focus();
-      abas[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: semMovimento ? 'auto' : 'smooth' });
-    };
-    abas.forEach((a, i) => {
-      a.addEventListener('click', () => selecionar(i));
-      a.addEventListener('keydown', e => {
-        const mapa = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 };
-        if (!(e.key in mapa)) return;
-        e.preventDefault();
-        selecionar((mapa[e.key] + abas.length) % abas.length, true);
-      });
-    });
-    paineis.forEach((p, j) => { p.hidden = j !== 0; });
-    const reposicionar = () => moverIndicador(abas.find(a => a.getAttribute('aria-selected') === 'true'));
-    reposicionar();
-    requestAnimationFrame(() => lista.classList.add('pronta'));
-    window.addEventListener('resize', reposicionar);
-    window.addEventListener('letra', reposicionar);
-    if (document.fonts) document.fonts.ready.then(reposicionar);
-
-    // ---------- Perguntas frequentes ----------
-    document.querySelectorAll('.pergunta button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const item = btn.closest('.pergunta');
-        const aberta = item.classList.toggle('aberta');
-        btn.setAttribute('aria-expanded', aberta);
-      });
-    });
-
-    // ---------- Imprimir só o cartão de telefones ----------
-    document.getElementById('imprimir').onclick = () => {
-      raiz.classList.add('imprimir-cartao');
-      window.print();
-    };
-    window.addEventListener('afterprint', () => raiz.classList.remove('imprimir-cartao'));
-
-    // ---------- Aviso (toast) ----------
-    const toast = document.getElementById('toast');
-    let toastTempo;
-    const avisar = (texto, erro = false) => {
-      document.getElementById('toastTexto').textContent = texto;
-      document.getElementById('toastIcone').setAttribute('href', erro ? '#i-atencao' : '#i-ok');
-      toast.classList.toggle('erro', erro);
-      toast.classList.add('mostrar');
-      clearTimeout(toastTempo);
-      toastTempo = setTimeout(() => toast.classList.remove('mostrar'), 5000);
-    };
-
-    // ---------- Formulário: monta um e-mail (sem servidor, nada é guardado) ----------
-    const linkEmail = document.getElementById('linkEmail');
-    linkEmail.href = 'mailto:' + EMAIL_CONTATO;
-    linkEmail.textContent = EMAIL_CONTATO;
-
-    document.getElementById('formContato').addEventListener('submit', e => {
-      e.preventDefault();
-      const form = e.target;
-      let primeiroErro = null;
-      form.querySelectorAll('[required]').forEach(campo => {
-        const caixa = campo.parentElement;
-        caixa.classList.remove('campo-erro');
-        if (!campo.value.trim()) {
-          void caixa.offsetWidth;
-          caixa.classList.add('campo-erro');
-          primeiroErro = primeiroErro || campo;
-        }
-      });
-      if (primeiroErro) { primeiroErro.focus(); avisar('Preencha os campos marcados, por favor.', true); return; }
-
-      const d = Object.fromEntries(new FormData(form));
-      const corpo = `${d.mensagem}\n\n—\nNome: ${d.nome}\nResposta para: ${d.retorno}`;
-      window.location.href = `mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent('[Viver Bem] ' + d.assunto)}&body=${encodeURIComponent(corpo)}`;
-      avisar('Abrindo seu aplicativo de e-mail com a mensagem pronta.');
-    });
-    document.querySelectorAll('#formContato [required]').forEach(c => c.addEventListener('input', () => c.parentElement.classList.remove('campo-erro')));
-
-    document.getElementById('ano').textContent = new Date().getFullYear();
-  </script>
+  <script src="app.js"></script>
 </body>
 </html>
