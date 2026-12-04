@@ -13,6 +13,12 @@ Informação simples e confiável sobre saúde, segurança e direitos da pessoa 
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
+![Sem cookies](https://img.shields.io/badge/Sem_cookies-2d5a3d?style=for-the-badge)
+![VLibras](https://img.shields.io/badge/VLibras-1351b4?style=for-the-badge)
+
+<br>
+
+<img src="docs/tela-inicial.jpg" alt="Página inicial do Viver Bem: título 'Cuidar de quem cuidou da gente', botões 'Ver os cuidados' e 'Telefones úteis' e uma foto de uma cuidadora tomando chá com um casal de idosos" width="900">
 
 </div>
 
@@ -21,14 +27,17 @@ Informação simples e confiável sobre saúde, segurança e direitos da pessoa 
 ## 📑 Sumário
 
 - [Sobre o projeto](#-sobre-o-projeto)
+- [A ação na comunidade](#-a-ação-na-comunidade)
 - [Objetivos](#-objetivos)
 - [Público-alvo](#-público-alvo)
 - [O que o site oferece](#-o-que-o-site-oferece)
 - [Acessibilidade](#-acessibilidade)
+- [Privacidade e segurança](#-privacidade-e-segurança)
 - [Tecnologias](#-tecnologias)
 - [Estrutura do projeto](#-estrutura-do-projeto)
 - [Como executar](#-como-executar)
 - [Equipe](#-equipe)
+- [Créditos](#-créditos)
 - [Aviso](#-aviso)
 
 ---
@@ -38,6 +47,16 @@ Informação simples e confiável sobre saúde, segurança e direitos da pessoa 
 O **Viver Bem** foi desenvolvido como parte do **Projeto Extensionista da faculdade**. A proposta da extensão universitária é levar à comunidade o conhecimento produzido na academia. Neste projeto, isso acontece por meio de uma página web gratuita e acessível, voltada ao cuidado com a pessoa idosa.
 
 O envelhecimento da população traz desafios para as famílias e para quem cuida. Muitas vezes, orientações básicas de saúde, prevenção de quedas, proteção contra golpes e conhecimento dos direitos não chegam a quem precisa. O site reúne essas informações em linguagem simples, num só lugar.
+
+## 🤝 A ação na comunidade
+
+O site não ficou só na tela: a equipe levou o Viver Bem para um grupo de idosos, com roda de conversa, apresentação do site e um lanche juntos.
+
+<div align="center">
+<img src="docs/acao-comunidade.jpg" alt="Seção 'Nossa ação na comunidade' do site, com fotos da roda de conversa com idosos de camiseta amarela numa quadra coberta e dos estudantes apresentando o site" width="800">
+</div>
+
+> As fotos foram publicadas com autorização de uso de imagem dos participantes.
 
 ## 🎯 Objetivos
 
@@ -69,26 +88,65 @@ O envelhecimento da população traz desafios para as famílias e para quem cuid
 | **Contato** | Formulário que abre o aplicativo de e-mail com a mensagem pronta (nada é guardado no site) |
 | **Política de Privacidade e Cookies** | O que o site guarda no aparelho (sem cookies) e como funciona o VLibras |
 
+### 📱 No celular
+
+O site foi pensado primeiro para o celular: botões grandes, telefones de emergência sempre no topo e números que ligam com um toque.
+
+<div align="center">
+<img src="docs/celular.jpg" alt="Duas telas do site no celular: a página inicial com botões grandes e o cartão 'Telefones de emergência' com 192 SAMU, 193 Bombeiros, 190 Polícia, 100 Disque Direitos Humanos e 188 CVV" width="560">
+</div>
+
 ## ♿ Acessibilidade
 
-Como o público principal é a terceira idade, o site foi pensado para ser fácil de ler e de usar:
+Como o público principal é a terceira idade, o site foi pensado para ser fácil de ler e de usar.
 
-- **Letras grandes** e botões **A+ / A−** para aumentar ou diminuir o texto (a escolha fica salva para a próxima visita)
-- **Botão de acessibilidade** no topo: aumentar/diminuir letra, **alto contraste**, **preto e branco**, **destacar links**, **ouvir o texto** (o aparelho lê em voz alta o trecho tocado) e **VLibras** (tradução para Libras, carregado só quando a pessoa pede)
+### Painel de acessibilidade
+
+O botão **Acessibilidade**, no topo da página, reúne os ajustes. As escolhas ficam salvas para a próxima visita.
+
+<div align="center">
+<img src="docs/acessibilidade.gif" alt="Animação do painel de acessibilidade: o painel abre e liga, um de cada vez, o alto contraste (fundo preto e destaques amarelos), o preto e branco e o destaque de links, e depois volta ao padrão" width="800">
+</div>
+
+| Opção | O que faz |
+|---|---|
+| **Aumentar / Diminuir letra** | Muda o tamanho de todo o texto (também pelos botões **A+ / A−** do cabeçalho) |
+| **Alto contraste** | Fundo preto, texto branco e destaques amarelos |
+| **Preto e branco** | Tira as cores da página, para quem tem dificuldade com cores |
+| **Destacar links** | Marca em amarelo tudo o que pode ser tocado |
+| **Ouvir o texto** | O aparelho lê em voz alta o trecho tocado, com a voz instalada nele |
+| **Abrir VLibras** | Tradução do conteúdo para Libras, com o avatar do Governo Federal |
+| **Restaurar o padrão** | Desfaz todos os ajustes |
+
+### Desde o primeiro acesso
+
 - Fonte **Atkinson Hyperlegible**, criada para pessoas com baixa visão
+- **Contraste alto** entre texto e fundo (as cores de texto foram conferidas pelo nível AA da WCAG)
 - **Telefones de emergência sempre visíveis** no topo da página
-- **Alto contraste** entre texto e fundo
 - **Botões e áreas de toque grandes**
 - **Navegação por teclado** e link "Pular para o conteúdo"
 - **Descrição em texto** (texto alternativo) em todas as imagens, para leitores de tela
-- **Layout responsivo**, que funciona no celular, no tablet e no computador
-- **Animações desligadas automaticamente** para quem configurou o aparelho para reduzir movimento
+- Erros do formulário escritos **em texto embaixo do campo**, não só com cor
+- **Respeita a letra** configurada no navegador ou no celular
+- **Vídeo do topo começa parado**, e as animações são desligadas automaticamente para quem configurou o aparelho para reduzir movimento
+
+## 🔒 Privacidade e segurança
+
+- **Sem cookies e sem rastreamento.** O site guarda só as preferências de leitura, e só no aparelho da pessoa.
+- **Nada sai do aparelho sem a pessoa pedir.** As fontes ficam no próprio site, e o VLibras só é carregado quando alguém toca em "Abrir VLibras".
+- **O formulário não envia nada para servidores.** Ele só abre o aplicativo de e-mail com a mensagem pronta.
+- **Política de Privacidade e Cookies** seguindo a LGPD (Lei nº 13.709/2018), em [`privacidade.html`](privacidade.html).
+- **Content Security Policy (CSP)** restrita: só roda o JavaScript do próprio site, liberado por hash, e o do VLibras.
+- **Fotos sem metadados**: localização GPS e dados do aparelho foram removidos dos arquivos.
+- Arquivo [`security.txt`](.well-known/security.txt) para quem quiser relatar um problema de segurança.
 
 ## 🛠 Tecnologias
 
 - **HTML5**: estrutura e conteúdo
-- **CSS3**: visual, cores, animações e layout responsivo
-- **JavaScript**: ajuste do tamanho da letra, menu no celular, animações ao rolar a página e formulário
+- **CSS3**: visual, cores, animações e layout responsivo (com *container queries* para o menu)
+- **JavaScript** puro: tamanho da letra, painel de acessibilidade, menu no celular, vídeo do topo e formulário
+- **Web Speech API**: leitura em voz alta com a voz do próprio aparelho
+- **VLibras**: tradução para Libras, do Governo Federal
 - **GitHub Pages**: hospedagem gratuita do site
 
 O projeto não usa frameworks nem precisa de instalação.
@@ -97,12 +155,16 @@ O projeto não usa frameworks nem precisa de instalação.
 
 ```
 Viver-Bem/
-├── index.html        # Página principal (HTML e CSS)
-├── app.js            # JavaScript da página
-├── privacidade.html  # Política de Privacidade
-├── fontes/           # Fontes hospedadas no próprio site
-├── imagens/          # Fotos usadas no site
-└── README.md       # Este arquivo
+├── index.html          # Página principal (HTML e CSS)
+├── app.js              # JavaScript da página
+├── privacidade.html    # Política de Privacidade e Cookies
+├── fontes/             # Fontes hospedadas no próprio site
+├── imagens/            # Fotos usadas no site
+├── docs/               # Imagens deste README
+├── .well-known/
+│   └── security.txt    # Contato para relatar problemas de segurança
+├── _headers            # Cabeçalhos de segurança (Netlify / Cloudflare Pages)
+└── README.md           # Este arquivo
 ```
 
 ## ▶️ Como executar
@@ -124,6 +186,11 @@ Projeto idealizado e desenvolvido por:
 |---|---|
 | 🎓 | **Eliton de Sousa Pereira** |
 | 🎓 | **Guilherme Landin** |
+
+## 🙏 Créditos
+
+- Fonte [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/), do Braille Institute, e fonte [Literata](https://github.com/googlefonts/literata), ambas sob a licença SIL Open Font License
+- [VLibras](https://vlibras.gov.br/), do Governo Federal
 
 ## ⚠️ Aviso
 
