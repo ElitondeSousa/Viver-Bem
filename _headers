@@ -2,7 +2,7 @@
 # (O GitHub Pages ignora este arquivo; so funciona nesses hosts.)
 # Fica na raiz do site, junto do index.html.
 /*
-  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw=' 'sha256-bQAQoQV3uDpYj6rKrbZ40gKeSWKc/hmCheR+553D26I='; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://vlibras.gov.br https://cdn.jsdelivr.net; script-src 'self' 'sha256-sfU4WkIAeaQ3C8BEd8n6uoSCEFeuW1pmuJx6QKcrpKI=' 'sha256-x0eekM/U+7Rex7hHZa1S8E1y68R+qI0NFp74afqksCg=' https://vlibras.gov.br https://cdn.jsdelivr.net; connect-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; font-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; frame-src https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

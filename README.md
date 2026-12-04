@@ -67,12 +67,14 @@ O envelhecimento da população traz desafios para as famílias e para quem cuid
 | **Nossa ação na comunidade** | Fotos do dia da ação com o grupo de idosos |
 | **Perguntas frequentes** | Consultas, vacinas, cuidado com o cuidador e denúncia de maus-tratos |
 | **Contato** | Formulário que abre o aplicativo de e-mail com a mensagem pronta (nada é guardado no site) |
+| **Política de Privacidade e Cookies** | O que o site guarda no aparelho (sem cookies) e como funciona o VLibras |
 
 ## ♿ Acessibilidade
 
 Como o público principal é a terceira idade, o site foi pensado para ser fácil de ler e de usar:
 
 - **Letras grandes** e botões **A+ / A−** para aumentar ou diminuir o texto (a escolha fica salva para a próxima visita)
+- **Botão de acessibilidade** no topo: aumentar/diminuir letra, **alto contraste**, **preto e branco**, **destacar links**, **ouvir o texto** (o aparelho lê em voz alta o trecho tocado) e **VLibras** (tradução para Libras, carregado só quando a pessoa pede)
 - Fonte **Atkinson Hyperlegible**, criada para pessoas com baixa visão
 - **Telefones de emergência sempre visíveis** no topo da página
 - **Alto contraste** entre texto e fundo

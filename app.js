@@ -30,6 +30,85 @@ menuBtn.onclick = () => {
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', fecharMenu));
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('aberto')) { fecharMenu(); menuBtn.focus(); } });
 
+// ---------- Painel de acessibilidade ----------
+const acessBtn = document.getElementById('acessBtn');
+const acessPainel = document.getElementById('acessPainel');
+const OPCOES = ['contraste', 'cinza', 'links', 'leitura'];
+let opcoes = (() => { try { return JSON.parse(localStorage.getItem('viverbem-acess')) || {}; } catch { return {}; } })();
+const aplicarOpcoes = () => {
+  OPCOES.forEach(o => {
+    raiz.classList.toggle('a11y-' + o, !!opcoes[o]);
+    acessPainel.querySelector(`[data-opcao="${o}"]`).setAttribute('aria-pressed', !!opcoes[o]);
+  });
+  if (!opcoes.leitura && 'speechSynthesis' in window) speechSynthesis.cancel();
+  try { localStorage.setItem('viverbem-acess', JSON.stringify(opcoes)); } catch {}
+};
+aplicarOpcoes();
+const abrirAcess = abrir => { acessPainel.hidden = !abrir; acessBtn.setAttribute('aria-expanded', abrir); };
+acessBtn.onclick = () => abrirAcess(acessPainel.hidden);
+acessPainel.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const acao = b.dataset.acao;
+  const opcao = b.dataset.opcao;
+  if (opcao === 'leitura' && !opcoes.leitura && !temVozPortugues()) { avisar('Este aparelho não tem voz em português para ler o texto.', true); return; }
+  if (opcao) { opcoes[opcao] = !opcoes[opcao]; aplicarOpcoes(); }
+  if (opcao === 'leitura' && opcoes.leitura) { abrirAcess(false); falar('Leitura ligada. Toque em um texto para ouvir.'); }
+  else if (acao === 'aumentar') document.getElementById('aumentar').click();
+  else if (acao === 'diminuir') document.getElementById('diminuir').click();
+  else if (acao === 'restaurar') { opcoes = {}; aplicarOpcoes(); tamanho = 20; aplicarLetra(); avisar('Acessibilidade voltou ao padrão.'); }
+  else if (acao === 'vlibras') { abrirAcess(false); abrirVLibras(); }
+});
+document.addEventListener('click', e => { if (!acessPainel.hidden && !e.target.closest('.acess')) abrirAcess(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !acessPainel.hidden) { abrirAcess(false); acessBtn.focus(); } });
+
+// ---------- Ouvir o texto: voz do próprio aparelho, sem serviço de fora ----------
+const pararLeitura = document.getElementById('pararLeitura');
+const vozes = () => ('speechSynthesis' in window ? speechSynthesis.getVoices() : []);
+// Lista vazia = o navegador ainda está carregando as vozes: deixa tentar.
+const temVozPortugues = () => 'speechSynthesis' in window && (!vozes().length || vozes().some(v => v.lang.toLowerCase().startsWith('pt')));
+let falaAtual = null;
+let lendo = null;
+const fimLeitura = () => { lendo?.classList.remove('lendo'); lendo = null; falaAtual = null; pararLeitura.hidden = true; };
+const falar = (texto, el) => {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  fimLeitura();
+  const fala = new SpeechSynthesisUtterance(texto);
+  fala.lang = 'pt-BR';
+  fala.rate = 0.9; // um pouco mais devagar que o normal
+  fala.volume = 1; // máximo permitido pelo navegador; acima disso é o volume do aparelho
+  // Prefere voz instalada no aparelho: as vozes "online" (Google/Microsoft) mandam o texto para fora.
+  const pt = vozes().filter(v => v.lang.toLowerCase().startsWith('pt'));
+  const ptBR = v => v.lang.toLowerCase().replace('_', '-') === 'pt-br';
+  fala.voice = pt.find(v => v.localService && ptBR(v)) || pt.find(v => v.localService) || pt.find(ptBR) || pt[0] || null;
+  // o cancel() acima dispara o "fim" da fala anterior depois: só a fala atual pode limpar a tela
+  fala.onend = fala.onerror = () => { if (falaAtual === fala) fimLeitura(); };
+  falaAtual = fala;
+  if (el) { lendo = el; el.classList.add('lendo'); }
+  pararLeitura.hidden = false;
+  speechSynthesis.speak(fala);
+};
+pararLeitura.onclick = () => { fimLeitura(); speechSynthesis.cancel(); };
+document.addEventListener('click', e => {
+  // links e botões continuam funcionando normalmente (ex.: tocar no 192 liga)
+  if (!opcoes.leitura || e.target.closest('a, button, input, select, textarea, label, .acess')) return;
+  const el = e.target.closest('main :is(p, li, h1, h2, h3, dt, dd, figcaption, th, td), footer p');
+  const texto = el?.innerText.trim();
+  if (texto) falar(texto, el);
+});
+
+// VLibras (Governo Federal) só carrega quando a pessoa pede: até lá nenhum serviço de fora é acionado.
+const abrirVLibras = () => {
+  if (window.VLibrasWidget?.open) return window.VLibrasWidget.open();
+  avisar('Carregando o VLibras…');
+  const s = document.createElement('script');
+  s.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+  s.onload = () => setTimeout(() => window.VLibrasWidget?.open?.(), 150); // o plugin se monta 50ms depois de carregar
+  s.onerror = () => avisar('Não foi possível carregar o VLibras. Confira a internet.', true);
+  document.body.append(s);
+};
+
 // ---------- Rolagem: borda do topo e botão voltar ----------
 const voltarTopo = document.getElementById('voltarTopo');
 const aoRolar = () => {
@@ -225,3 +304,11 @@ document.getElementById('formContato').addEventListener('submit', e => {
 document.querySelectorAll('#formContato [required]').forEach(c => c.addEventListener('input', () => { if (c.value.trim()) marcarErro(c, false); }));
 
 document.getElementById('ano').textContent = new Date().getFullYear();
+
+// ---------- Aviso de cookies (some depois do "Entendi") ----------
+const avisoCookies = document.getElementById('avisoCookies');
+try { avisoCookies.hidden = !!localStorage.getItem('viverbem-aviso'); } catch { avisoCookies.hidden = false; }
+document.getElementById('avisoOk').onclick = () => {
+  avisoCookies.hidden = true;
+  try { localStorage.setItem('viverbem-aviso', '1'); } catch {}
+};

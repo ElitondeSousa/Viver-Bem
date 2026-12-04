@@ -8,7 +8,7 @@
 
   <!-- Seguranca: CSP e Referrer-Policy (o possivel em site estatico; HSTS/X-Frame-Options dependem de header HTTP no servidor) -->
   <!-- O hash em script-src libera so o script inline do <body>: se mudar esse script, recalcule o hash. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://vlibras.gov.br https://cdn.jsdelivr.net; script-src 'self' 'sha256-sfU4WkIAeaQ3C8BEd8n6uoSCEFeuW1pmuJx6QKcrpKI=' https://vlibras.gov.br https://cdn.jsdelivr.net; connect-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; font-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; frame-src https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%232d5a3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 29V14'/%3E%3Cpath d='M16 19c-6 0-10-4-10-10 6 0 10 4 10 10z'/%3E%3Cpath d='M16 14c0-6 4-10 10-10 0 6-4 10-10 10z'/%3E%3C/svg%3E">
@@ -102,6 +102,61 @@
     .faixa-emerg a { color: var(--papel); text-decoration: none; display: inline-flex; gap: 6px; align-items: baseline; }
     .faixa-emerg a b { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; }
     .faixa-emerg a:hover span { text-decoration: underline; }
+
+    /* Painel de acessibilidade (na faixa escura, para não disputar espaço com o menu) */
+    .acess { position: relative; margin-left: auto; }
+    .acess-btn {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px;
+      background: transparent; color: var(--papel); border: 1px solid transparent; border-radius: var(--r-p);
+      font: 700 .82rem/1 var(--sans); cursor: pointer;
+    }
+    .acess-btn:hover, .acess-btn[aria-expanded="true"] { border-color: var(--papel); }
+    .acess-btn .ic { width: 1.4em; height: 1.4em; }
+    .acess-painel {
+      position: absolute; right: 0; top: calc(100% + 6px); z-index: 150; width: max-content; min-width: 270px;
+      background: var(--cartao); color: var(--tinta); border: 1px solid var(--linha-forte); border-radius: var(--r-g);
+      box-shadow: 0 12px 32px rgba(29, 38, 32, .22); padding: 8px; font-size: 1rem;
+    }
+    .acess-painel[hidden] { display: none; }
+    .acess-painel ul { list-style: none; }
+    .acess-painel button {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; padding: 0 14px;
+      background: transparent; color: var(--tinta); border: 0; border-radius: var(--r-p); text-align: left;
+      font: 700 1rem/1.2 var(--sans); cursor: pointer;
+    }
+    .acess-painel button:hover { background: var(--papel-2); }
+    .acess-painel li + li { border-top: 1px solid var(--linha); }
+    .acess-painel [aria-pressed]::after {
+      content: "Desligado"; font-weight: 400; font-size: .82rem; color: var(--tinta-2);
+    }
+    .acess-painel [aria-pressed="true"] { background: var(--verde-claro); }
+    .acess-painel [aria-pressed="true"]::after { content: "Ligado ✓"; font-weight: 700; color: var(--tinta); }
+
+    /* Opções escolhidas no painel */
+    html.a11y-contraste {
+      --papel: #000; --papel-2: #262626; --cartao: #000; --tinta: #fff; --tinta-2: #fff;
+      --linha: rgba(255, 255, 255, .45); --linha-forte: #fff;
+      --verde: #ffe14d; --verde-2: #000; --verde-claro: #333;
+      --terracota: #ffb38a; --alerta: #ff8a80; --alerta-claro: #330000;
+    }
+    .a11y-contraste input, .a11y-contraste textarea, .a11y-contraste select { background: #000; }
+    /* Blocos escuros usam a cor do papel como texto: no contraste ela vira preto, então volta a branco aqui */
+    .a11y-contraste :is(.golpes, .contato, .filme) { --papel: #fff; }
+    .a11y-contraste .btn-alerta, .a11y-contraste .btn-verde { color: #000; }
+    .a11y-contraste .btn-verde:hover, .a11y-contraste .btn-alerta:hover { background: #fff; }
+    html.a11y-cinza { filter: grayscale(1); }
+    /* Ouvir o texto: o que dá para tocar e ouvir, e o que está sendo lido */
+    .a11y-leitura main :is(p, li, h1, h2, h3, dt, dd, figcaption, th, td), .a11y-leitura footer p { cursor: pointer; }
+    .lendo { outline: 3px solid var(--terracota); outline-offset: 4px; border-radius: 2px; }
+    .parar-leitura {
+      position: fixed; left: 50%; top: calc(var(--topo-altura) + 12px); transform: translateX(-50%); z-index: 210;
+      display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 26px;
+      background: var(--alerta); color: #fff; border: 0; border-radius: 999px; cursor: pointer;
+      font: 700 1.05rem/1 var(--sans); box-shadow: 0 10px 28px rgba(29, 38, 32, .3);
+    }
+    .parar-leitura[hidden] { display: none; }
+    .a11y-contraste .parar-leitura { color: #000; }
+    html.a11y-links a { background: #ffe14d !important; color: #000 !important; text-decoration: underline 2px !important; outline: 2px solid #000; }
 
     .cabecalho {
       background: color-mix(in srgb, var(--papel) 94%, transparent);
@@ -473,6 +528,18 @@
     footer nav a { color: var(--tinta); font-weight: 700; }
     .aviso { margin-top: 28px; max-width: 80ch; }
 
+    /* Aviso de cookies (primeira visita) */
+    .aviso-cookies {
+      position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 95; max-width: 640px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+      background: var(--tinta); color: var(--papel); padding: 18px 20px; border-radius: var(--r-g);
+      box-shadow: 0 12px 32px rgba(29, 38, 32, .25);
+    }
+    .aviso-cookies[hidden] { display: none; }
+    .aviso-cookies p { flex: 1 1 280px; }
+    .aviso-cookies a { color: var(--papel); font-weight: 700; }
+    .aviso-cookies .btn { background: var(--papel); color: var(--tinta); }
+
     /* Voltar ao topo + aviso (toast) */
     .voltar-topo {
       position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 56px; height: 56px; display: grid; place-items: center;
@@ -571,6 +638,9 @@
       :root { --topo-altura: 112px; }
       .container { width: calc(100% - 32px); }
       .faixa-emerg .opcional { display: none; }
+      .faixa-emerg .container { gap: 6px 14px; flex-wrap: nowrap; }
+      .faixa-emerg strong, .acess-btn .acess-rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      .acess-btn { padding: 0 8px; }
       .cabecalho .container { min-height: 72px; gap: 12px; }
       .marca { font-size: 1.2rem; }
       .marca svg { width: 26px; height: 26px; }
@@ -591,7 +661,7 @@
 
     /* Impressão do cartão de telefones */
     @media print {
-      .topo-fixo, .voltar-topo, .toast { display: none !important; }
+      .topo-fixo, .voltar-topo, .toast, .aviso-cookies, .parar-leitura, #vlibras-access-wrapper { display: none !important; }
       .js [data-revelar], .js .foto[data-foto], .js .foto[data-foto] img { opacity: 1 !important; transform: none !important; clip-path: none !important; }
       html.imprimir-cartao body > *:not(main) { display: none !important; }
       html.imprimir-cartao main > *:not(#telefones) { display: none !important; }
@@ -602,7 +672,7 @@
   </style>
 </head>
 <body>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js'); try { const o = JSON.parse(localStorage.getItem('viverbem-acess')) || {}; ['contraste', 'cinza', 'links'].forEach(k => { if (o[k]) document.documentElement.classList.add('a11y-' + k); }); } catch {}</script>
 
   <!-- Ícones (traço único, reutilizados) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -617,6 +687,8 @@
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
       <symbol id="i-ant" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
       <symbol id="i-prox" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-acess" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5l-3 6M12 14.5l3 6"/></g></symbol>
+      <symbol id="i-parar" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
       <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
@@ -630,6 +702,22 @@
         <a href="tel:192"><b>192</b> <span>SAMU</span></a>
         <a href="tel:193"><b>193</b> <span>Bombeiros</span></a>
         <a href="tel:190" class="opcional"><b>190</b> <span>Polícia</span></a>
+
+        <div class="acess">
+          <button type="button" class="acess-btn" id="acessBtn" aria-expanded="false" aria-controls="acessPainel"><svg class="ic" aria-hidden="true"><use href="#i-acess"/></svg><span class="acess-rotulo">Acessibilidade</span></button>
+          <div class="acess-painel" id="acessPainel" hidden>
+            <ul>
+              <li><button type="button" data-acao="aumentar">Aumentar letra</button></li>
+              <li><button type="button" data-acao="diminuir">Diminuir letra</button></li>
+              <li><button type="button" data-opcao="contraste" aria-pressed="false">Alto contraste</button></li>
+              <li><button type="button" data-opcao="cinza" aria-pressed="false">Preto e branco</button></li>
+              <li><button type="button" data-opcao="links" aria-pressed="false">Destacar links</button></li>
+              <li><button type="button" data-opcao="leitura" aria-pressed="false">Ouvir o texto</button></li>
+              <li><button type="button" data-acao="vlibras">Abrir VLibras (Libras)</button></li>
+              <li><button type="button" data-acao="restaurar">Restaurar o padrão</button></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1030,7 +1118,7 @@
               <p class="msg-erro" id="erro-mensagem">Escreva a sua mensagem.</p>
             </div>
             <button type="submit" class="btn btn-verde">Escrever e-mail <svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></button>
-            <p class="nota-form">Nada é guardado neste site. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+            <p class="nota-form">Nada é guardado neste site. Veja a <a href="privacidade.html">Política de Privacidade e Cookies</a>.</p>
           </form>
         </div>
       </div>
@@ -1050,7 +1138,7 @@
           <a href="#telefones">Telefones</a>
           <a href="#direitos">Direitos</a>
           <a href="#contato">Contato</a>
-          <a href="privacidade.html">Política de Privacidade</a>
+          <a href="privacidade.html">Política de Privacidade e Cookies</a>
         </nav>
       </div>
       <p class="aviso">As informações deste site têm caráter educativo e não substituem a consulta com profissionais de saúde. Este site não usa cookies de rastreamento. © <span id="ano"></span> Viver Bem.</p>
@@ -1059,6 +1147,13 @@
 
   <button class="voltar-topo" id="voltarTopo" aria-label="Voltar ao topo"><svg class="ic" aria-hidden="true"><use href="#i-cima"/></svg></button>
   <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use id="toastIcone" href="#i-ok"/></svg><span id="toastTexto"></span></div>
+
+  <button type="button" class="parar-leitura" id="pararLeitura" hidden><svg class="ic" aria-hidden="true"><use href="#i-parar"/></svg> Parar leitura</button>
+
+  <div class="aviso-cookies" id="avisoCookies" role="region" aria-label="Aviso sobre cookies" hidden>
+    <p>Este site <strong>não usa cookies</strong>. Só guarda no seu aparelho as suas preferências de leitura, como o tamanho da letra. <a href="privacidade.html#cookies">Saiba mais</a></p>
+    <button type="button" class="btn" id="avisoOk">Entendi</button>
+  </div>
 
   <script src="app.js"></script>
 </body>

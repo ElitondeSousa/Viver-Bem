@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidade – Viver Bem</title>
+  <title>Política de Privacidade e Cookies – Viver Bem</title>
   <meta name="description" content="Política de Privacidade do site Viver Bem, conforme a LGPD.">
   <!-- O hash em script-src libera so o script inline do fim da pagina: se mudar esse script, recalcule o hash. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self' 'sha256-bQAQoQV3uDpYj6rKrbZ40gKeSWKc/hmCheR+553D26I='; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://vlibras.gov.br https://cdn.jsdelivr.net; script-src 'self' 'sha256-x0eekM/U+7Rex7hHZa1S8E1y68R+qI0NFp74afqksCg=' https://vlibras.gov.br https://cdn.jsdelivr.net; connect-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; font-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net; frame-src https://vlibras.gov.br https://cdn.jsdelivr.net; base-uri 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%232d5a3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 29V14'/%3E%3Cpath d='M16 19c-6 0-10-4-10-10 6 0 10 4 10 10z'/%3E%3Cpath d='M16 14c0-6 4-10 10-10 0 6-4 10-10 10z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="fontes/fontes.css">
@@ -46,6 +46,13 @@
     h2 span { font-style: italic; font-weight: 400; color: var(--terracota); }
     p, li { margin-bottom: 12px; }
     ul { padding-left: 24px; }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: .92rem; }
+    th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--linha); }
+    th { font-weight: 700; }
+    /* Opções do painel de acessibilidade da página inicial */
+    html.a11y-contraste { --papel: #000; --cartao: #000; --tinta: #fff; --tinta-2: #fff; --linha: rgba(255, 255, 255, .45); --verde: #ffe14d; --terracota: #ffb38a; }
+    html.a11y-cinza { filter: grayscale(1); }
+    html.a11y-links a { background: #ffe14d !important; color: #000 !important; text-decoration: underline 2px !important; outline: 2px solid #000; }
     footer { color: var(--tinta-2); font-size: .9rem; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--tinta); }
   </style>
 </head>
@@ -60,7 +67,7 @@
     </div>
 
     <main>
-      <h1>Política de Privacidade</h1>
+      <h1>Política de Privacidade e Cookies</h1>
       <p class="data">Projeto Viver Bem · em conformidade com a LGPD (Lei nº 13.709/2018)</p>
 
       <p>Esta política explica como o site <strong>Viver Bem</strong> trata as informações de quem o utiliza. O projeto tem fim educativo e sem finalidade comercial.</p>
@@ -78,8 +85,19 @@
       <p>Ao tocar em “Escrever e-mail”, o seu próprio aplicativo de e-mail abre com a mensagem pronta. Ela só é enviada se você confirmar o envio nesse aplicativo. Nada passa por servidores deste site.</p>
       <p>As mensagens que recebemos são usadas <strong>exclusivamente para responder ao seu contato</strong>. Não vendemos, alugamos nem compartilhamos esses dados com terceiros.</p>
 
-      <h2><span>3</span>Cookies e armazenamento</h2>
-      <p>Este site <strong>não utiliza cookies de rastreamento, análise ou publicidade</strong>. O tamanho de letra que você escolhe fica salvo apenas no seu navegador, para a próxima visita. As fontes de texto ficam no próprio site: nenhum serviço de terceiros é acionado quando você visita a página.</p>
+      <h2 id="cookies"><span>3</span>Cookies e armazenamento</h2>
+      <p>Este site <strong>não usa cookies</strong>, nem ferramentas de rastreamento, análise ou publicidade. Para lembrar as suas preferências na próxima visita, ele guarda algumas informações <strong>só no seu navegador</strong> (no recurso chamado <em>armazenamento local</em>). Elas nunca são enviadas para nós nem para ninguém:</p>
+      <table>
+        <thead><tr><th scope="col">O que fica guardado</th><th scope="col">Para que serve</th></tr></thead>
+        <tbody>
+          <tr><td>Tamanho da letra</td><td>Manter a letra no tamanho que você escolheu.</td></tr>
+          <tr><td>Opções de acessibilidade</td><td>Manter alto contraste, preto e branco ou links destacados, se você ligou.</td></tr>
+          <tr><td>Aviso de cookies</td><td>Não mostrar de novo o aviso depois que você tocou em “Entendi”.</td></tr>
+        </tbody>
+      </table>
+      <p>Para apagar essas informações, use “Restaurar o padrão” no botão de acessibilidade ou limpe os dados do site nas configurações do navegador.</p>
+      <p><strong>VLibras (tradução para Libras):</strong> só é carregado se você tocar em “Abrir VLibras”. Ele é um serviço do Governo Federal, carregado de <em>vlibras.gov.br</em> e <em>cdn.jsdelivr.net</em>. Como em qualquer site, esses servidores recebem o endereço IP do seu aparelho, e o VLibras guarda no seu navegador as próprias preferências dele. Se você não abrir o VLibras, nada disso acontece.</p>
+      <p>As fontes de texto ficam no próprio site: nenhum serviço de terceiros é acionado quando você visita a página.</p>
 
       <h2><span>4</span>Seus direitos (LGPD)</h2>
       <p>Você pode, a qualquer momento, solicitar acesso, correção ou exclusão dos dados que nos enviou por e-mail, além de retirar o consentimento. Para isso, use o contato abaixo.</p>
@@ -90,6 +108,6 @@
 
     <footer>© <span id="ano"></span> Viver Bem · Eliton de Sousa Pereira e Guilherme Landin</footer>
   </div>
-  <script>try { const t = Number(localStorage.getItem('viverbem-letra')); if (t >= 16 && t <= 28) document.documentElement.style.setProperty('--base', t / 16 * 100 + '%'); } catch {} document.getElementById('ano').textContent = new Date().getFullYear();</script>
+  <script>try { const t = Number(localStorage.getItem('viverbem-letra')); if (t >= 16 && t <= 28) document.documentElement.style.setProperty('--base', t / 16 * 100 + '%'); const o = JSON.parse(localStorage.getItem('viverbem-acess')) || {}; ['contraste', 'cinza', 'links'].forEach(k => { if (o[k]) document.documentElement.classList.add('a11y-' + k); }); } catch {} document.getElementById('ano').textContent = new Date().getFullYear();</script>
 </body>
 </html>
