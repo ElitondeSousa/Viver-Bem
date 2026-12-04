@@ -64,7 +64,7 @@ O envelhecimento da população traz desafios para as famílias e para quem cuid
 | **Sinais de alerta** | Quando procurar atendimento médico com urgência |
 | **Telefones úteis** | SAMU (192), Bombeiros (193), Polícia (190), Disque 100 e CVV (188), com ligação direta pelo celular e um cartão para imprimir e prender na geladeira |
 | **Direitos da pessoa idosa** | Principais garantias do Estatuto da Pessoa Idosa |
-| **Envelhecer com alegria** | Galeria sobre convivência, movimento e bem-estar |
+| **Nossa ação na comunidade** | Fotos do dia da ação com o grupo de idosos |
 | **Perguntas frequentes** | Consultas, vacinas, cuidado com o cuidador e denúncia de maus-tratos |
 | **Contato** | Formulário que abre o aplicativo de e-mail com a mensagem pronta (nada é guardado no site) |
 

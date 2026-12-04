@@ -110,7 +110,7 @@
       transition: border-color var(--dur-media) var(--ease-saida);
     }
     .rolou .cabecalho { border-bottom-color: var(--linha); }
-    .cabecalho .container { display: flex; align-items: center; gap: 24px; min-height: 84px; }
+    .cabecalho .container { display: flex; align-items: center; gap: 24px; min-height: 84px; container: topo / inline-size; }
 
     .marca {
       display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinta);
@@ -393,15 +393,17 @@
 
     /* Galeria */
     .galeria-secao { padding-top: 0; }
-    .galeria { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: clamp(16px, 3vw, 36px); align-items: start; }
+    .galeria { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(16px, 3vw, 36px); }
     .galeria figure { margin: 0; }
-    .galeria figure:nth-child(2) { margin-top: clamp(40px, 8vw, 120px); }
-    .galeria figure:nth-child(3) { margin-top: clamp(16px, 3vw, 40px); }
-    .galeria .foto { aspect-ratio: 4 / 5; }
-    .galeria figure:nth-child(1) .foto { aspect-ratio: 5 / 6; }
+    .galeria figure:nth-child(1) .foto { aspect-ratio: 16 / 9; }
+    .galeria figure:nth-child(3) .foto { aspect-ratio: 2 / 1; }
+    .galeria figure:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; }
+    .galeria figure:nth-child(2) .foto { flex: 1; min-height: 320px; }
+    .galeria figure:nth-child(2) .foto img { position: absolute; inset: 0; object-position: center 75%; }
     .galeria .foto img { transition: transform 1.2s var(--ease-saida); }
     .galeria figure:hover .foto img { transform: scale(1.04); }
-    .galeria-titulo { font-size: clamp(1.8rem, 4vw, 3rem); max-width: 14ch; margin-bottom: 32px; }
+    .galeria-titulo { font-size: clamp(1.8rem, 4vw, 3rem); max-width: 14ch; margin-bottom: 14px; }
+    .galeria-intro { color: var(--tinta-2); max-width: 52ch; margin-bottom: 32px; }
     .galeria-titulo em { font-style: italic; color: var(--verde); font-weight: 400; }
 
     /* 06 Dúvidas */
@@ -520,7 +522,23 @@
     /* =========================================================
        Responsivo
        ========================================================= */
-    @media (max-width: 1080px) {
+    /* Menu vira botão quando não cabe. A container query acompanha o A+/A− (medido: ~414px + 36em);
+       a media query fica para navegadores sem container query (ex.: iPhone preso no iOS 15). */
+    @media (max-width: 1210px) {
+      .menu-toggle { display: inline-grid; }
+      .menu {
+        position: absolute; left: 0; right: 0; top: 100%; margin: 0;
+        background: var(--papel); border-bottom: 1px solid var(--linha);
+        opacity: 0; transform: translateY(-8px); visibility: hidden;
+        transition: opacity var(--dur-media) var(--ease-saida), transform var(--dur-media) var(--ease-saida), visibility 0s linear var(--dur-media);
+      }
+      .menu.aberto { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+      .menu ul { flex-direction: column; width: min(1200px, 100% - 48px); margin: 0 auto; padding: 8px 0 20px; }
+      .menu a { font-size: 1.05rem; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+      .menu a::after { left: 0; right: auto; width: 40px; bottom: 10px; }
+      .ferramentas { margin-left: auto; }
+    }
+    @container topo (max-width: calc(430px + 36.5em)) {
       .menu-toggle { display: inline-grid; }
       .menu {
         position: absolute; left: 0; right: 0; top: 100%; margin: 0;
@@ -544,10 +562,9 @@
       .sobre-texto, .definicoes, .direitos, .faq, .equipe { margin-left: 0; }
       .definicoes { grid-template-columns: 1fr; gap: 20px; }
       .direitos { grid-template-columns: 1fr; }
-      .galeria { grid-template-columns: 1fr 1fr; }
-      .galeria figure:nth-child(1) { grid-column: 1 / -1; }
-      .galeria figure:nth-child(1) .foto { aspect-ratio: 3 / 2; }
-      .galeria figure:nth-child(2), .galeria figure:nth-child(3) { margin-top: 0; }
+      .galeria { grid-template-columns: 1fr; }
+      .galeria figure:nth-child(2) { grid-column: auto; grid-row: auto; }
+      .galeria figure:nth-child(2) .foto { flex: none; aspect-ratio: 4 / 5; }
       .painel { gap: 16px; }
     }
     @media (max-width: 600px) {
@@ -564,8 +581,7 @@
       .filme { aspect-ratio: 1 / 1; }
       .filme-status { font-size: .82rem; }
       .sumario a { padding: 16px 10px; gap: 10px; font-size: .95rem; }
-      .galeria { grid-template-columns: 1fr; }
-      .galeria .foto, .galeria figure:nth-child(1) .foto { aspect-ratio: 4 / 3; }
+      .galeria figure:nth-child(1) .foto, .galeria figure:nth-child(3) .foto { aspect-ratio: 4 / 3; }
       .equipe { grid-template-columns: 1fr 1fr; gap: 16px; }
       .membro h3 { font-size: 1.15rem; }
       .tel { grid-template-columns: auto 1fr; gap: 8px 16px; }
@@ -631,6 +647,8 @@
             <li><a href="#golpes">Golpes</a></li>
             <li><a href="#telefones">Telefones</a></li>
             <li><a href="#direitos">Direitos</a></li>
+            <li><a href="#duvidas">Dúvidas</a></li>
+            <li><a href="#equipe">Quem faz</a></li>
             <li><a href="#contato">Contato</a></li>
           </ul>
         </nav>
@@ -663,7 +681,7 @@
           </div>
 
           <figure class="filme-bloco" data-revelar style="--atraso:2">
-            <div class="filme" id="filme" role="region" aria-roledescription="vídeo" aria-label="Vídeo com lembretes do dia a dia">
+            <div class="filme pausado" id="filme" role="region" aria-roledescription="vídeo" aria-label="Vídeo com lembretes do dia a dia">
               <div class="filme-barras"><button type="button" aria-label="Cena 1: Companhia" class="ativa" aria-current="true"><span></span></button><button type="button" aria-label="Cena 2: Movimento"><span></span></button><button type="button" aria-label="Cena 3: Golpes"><span></span></button><button type="button" aria-label="Cena 4: Mente ativa"><span></span></button><button type="button" aria-label="Cena 5: Emergência"><span></span></button></div>
               <div class="cena ativa" data-tema="Companhia" style="--kb:kb-entra; --origem:30% 50%">
                 <img src="imagens/cuidadora.webp" alt="Cuidadora de uniforme azul toma chá e conversa sorrindo com um casal de idosos em um jardim" width="500" height="264" fetchpriority="high">
@@ -688,7 +706,7 @@
             </div>
             <figcaption class="filme-controles">
               <button type="button" id="filmeAnt" aria-label="Cena anterior"><svg class="ic" aria-hidden="true"><use href="#i-ant"/></svg></button>
-              <button type="button" id="filmePlay" aria-label="Pausar o vídeo"><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg><span id="filmePlayTexto" aria-hidden="true">Pausar</span></button>
+              <button type="button" id="filmePlay" aria-label="Continuar o vídeo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg><span id="filmePlayTexto" aria-hidden="true">Continuar</span></button>
               <button type="button" id="filmeProx" aria-label="Próxima cena"><svg class="ic" aria-hidden="true"><use href="#i-prox"/></svg></button>
               <span class="filme-status" id="filmeStatus">Cena 1 de 5 · Companhia</span>
             </figcaption>
@@ -895,21 +913,22 @@
     </section>
 
     <!-- GALERIA -->
-    <section class="galeria-secao" aria-labelledby="t-galeria">
+    <section class="galeria-secao" id="acao" aria-labelledby="t-acao">
       <div class="container">
-        <h2 class="galeria-titulo" id="t-galeria" data-revelar>Envelhecer com <em>alegria</em> também é saúde.</h2>
+        <h2 class="galeria-titulo" id="t-acao" data-revelar>Nossa ação na <em>comunidade</em>.</h2>
+        <p class="galeria-intro" data-revelar>O dia em que levamos o Viver Bem para um grupo de idosos: roda de conversa, apresentação do site e um lanche juntos.</p>
         <div class="galeria">
           <figure>
-            <div class="foto" data-foto style="--atraso:0"><img src="imagens/abraco.webp" alt="Mãos de uma pessoa abraçando por trás um senhor idoso de barba branca, que segura as mãos dela" width="500" height="333" loading="lazy"></div>
-            <figcaption><b>Fig. 3</b>Carinho e presença fazem diferença.</figcaption>
+            <div class="foto" data-foto style="--atraso:0"><img src="imagens/acao-roda.webp" alt="Integrante do projeto conversa com idosos de camiseta amarela sentados em roda, ao lado de uma mesa com lanches, numa quadra coberta" width="1280" height="720" loading="lazy"></div>
+            <figcaption><b>Fig. 3</b>Roda de conversa com o grupo.</figcaption>
           </figure>
           <figure>
-            <div class="foto" data-foto style="--atraso:1"><img src="imagens/caminhada.webp" alt="Casal de idosos de mochila caminhando de mãos dadas pela rua" width="500" height="375" loading="lazy"></div>
-            <figcaption><b>Fig. 4</b>Caminhar juntos faz bem ao corpo.</figcaption>
+            <div class="foto" data-foto style="--atraso:1"><img src="imagens/acao-quadra.webp" alt="Vista da quadra coberta: idosos sentados em cadeiras brancas assistem aos estudantes do projeto, de pé ao fundo" width="591" height="1280" loading="lazy"></div>
+            <figcaption><b>Fig. 4</b>A equipe e os participantes na quadra.</figcaption>
           </figure>
           <figure>
-            <div class="foto" data-foto style="--atraso:2"><img src="imagens/amigos.webp" alt="Quatro amigos idosos com óculos coloridos de festa tirando selfie no parque" width="500" height="276" loading="lazy"></div>
-            <figcaption><b>Fig. 5</b>Boas risadas mantêm a mente ativa.</figcaption>
+            <div class="foto" data-foto style="--atraso:2"><img src="imagens/acao-apresentacao.webp" alt="Estudantes do projeto, de pé ao lado de um notebook, apresentam o site para idosos sentados em roda" width="1280" height="591" loading="lazy"></div>
+            <figcaption><b>Fig. 5</b>Apresentação do site para os participantes.</figcaption>
           </figure>
         </div>
       </div>
@@ -955,12 +974,12 @@
         </header>
         <div class="equipe">
           <div class="membro">
-            <div class="foto" data-foto style="--atraso:0"><img src="imagens/eliton.webp" alt="Foto de Eliton de Sousa Pereira" width="532" height="708" style="object-position:center 22%" loading="lazy"></div>
+            <div class="foto" data-foto style="--atraso:0"><img src="imagens/eliton.webp" alt="" width="532" height="708" style="object-position:center 22%" loading="lazy"></div>
             <h3>Eliton de Sousa Pereira</h3>
             <p>Idealizador e responsável</p>
           </div>
           <div class="membro">
-            <div class="foto" data-foto style="--atraso:1"><img src="imagens/guilherme.webp" alt="Foto de Guilherme Landin" width="621" height="801" style="object-position:center 18%" loading="lazy"></div>
+            <div class="foto" data-foto style="--atraso:1"><img src="imagens/guilherme.webp" alt="" width="621" height="801" style="object-position:center 18%" loading="lazy"></div>
             <h3>Guilherme Landin</h3>
             <p>Idealizador e responsável</p>
           </div>

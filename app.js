@@ -52,7 +52,7 @@ if (filme) {
   const btnPlay = document.getElementById('filmePlay');
   const status = document.getElementById('filmeStatus');
   let atual = 0;
-  let pausado = false;
+  let pausado = true; // começa parado: movimento ao lado do botão principal distrai; a pessoa aperta Continuar
 
   const mostrar = i => {
     const n = (i + cenas.length) % cenas.length;
