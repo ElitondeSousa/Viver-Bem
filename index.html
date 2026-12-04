@@ -10,830 +10,831 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
 
-  <!-- Icone do site (evita o 404 de favicon.ico no console) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 40V14' stroke='%2314876a' stroke-width='3' fill='none'/%3E%3Cpath d='M32 32C23 33 14 27 13 17C23 16 31 22 32 32Z' fill='%2323903f'/%3E%3Cpath d='M32 26C41 27 50 20 51 10C41 9 33 16 32 26Z' fill='%232fa84f'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%232d5a3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 29V14'/%3E%3Cpath d='M16 19c-6 0-10-4-10-10 6 0 10 4 10 10z'/%3E%3Cpath d='M16 14c0-6 4-10 10-10 0 6-4 10-10 10z'/%3E%3C/svg%3E">
 
-  <!-- Performance: a foto do topo (elemento LCP) carrega com prioridade -->
-  <link rel="preload" as="image" href="imagens/parque-ilustracao.webp" fetchpriority="high">
+  <!-- A foto do topo carrega com prioridade -->
+  <link rel="preload" as="image" href="imagens/cuidadora.webp" fetchpriority="high">
 
-  <!-- Performance: a fonte do Google deixa de bloquear a primeira renderizacao -->
+  <!-- Fontes: Atkinson Hyperlegible (criada para baixa visao) no texto, Literata nos titulos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@600;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap"></noscript>
+
   <style>
+    /* =========================================================
+       Tokens
+       ========================================================= */
     :root {
-      /* Paleta: verde-folha vivo (parque/saúde) + amarelo-sol (destaque) */
-      --primaria: #23903f;
-      --primaria-escura: #1a6f30;
-      --primaria-clara: #e9f7df;
-      --primaria-media: #a9dc8a;
-      --lima: #9fd14b;
-      --noite: #133a2a;
-      --noite-2: #1e5238;
-      --ambar: #ffb81c;
-      --ambar-escuro: #d98f00;
-      --ambar-claro: #fff3d1;
-      --alerta: #b42318;
+      /* Papel, tinta e duas cores de apoio. Sem degradês. */
+      --papel: #f4eee2;
+      --papel-2: #ebe3d2;
+      --cartao: #fbf8f2;
+      --tinta: #1d2620;
+      --tinta-2: #4f554b;
+      --linha: rgba(29, 38, 32, .18);
+      --linha-forte: rgba(29, 38, 32, .42);
+      --verde: #2d5a3d;
+      --verde-2: #1f4029;
+      --verde-claro: #dde5d0;
+      --terracota: #a8431f;
+      --alerta: #a3261b;
+      --alerta-claro: #f6e3dc;
 
-      --texto: #18321f;
-      --texto-suave: #4b6352;
-      --fundo: #f6fbf1;
-      --branco: #ffffff;
-      --borda: #dcecd1;
+      --serif: "Literata", Georgia, "Times New Roman", serif;
+      --sans: "Atkinson Hyperlegible", Verdana, Arial, sans-serif;
+      --base: 20px;
 
-      --grad-primaria: linear-gradient(135deg, #2fa84f 0%, var(--noite) 100%);
-      --grad-destaque: linear-gradient(90deg, var(--primaria), var(--lima), var(--ambar));
+      --r-p: 6px;
+      --r-g: 14px;
 
-      --raio: 22px;
-      --sombra: 0 10px 30px rgba(19, 58, 42, 0.10);
-      --sombra-forte: 0 22px 44px rgba(19, 58, 42, 0.20);
-      --base: 19px;
+      /* Movimento: só transform/opacity, sempre por variável */
+      --dur-rapida: 160ms;
+      --dur-media: 280ms;
+      --dur-lenta: 600ms;
+      --dur-revelar: 950ms;
+      --ease-saida: cubic-bezier(.22, 1, .36, 1);
+      --ease-meio: cubic-bezier(.65, 0, .35, 1);
+
+      --topo-altura: 124px;
     }
 
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: vt-sai var(--dur-media) var(--ease-meio) both; }
+    ::view-transition-new(root) { animation: vt-entra var(--dur-lenta) var(--ease-saida) both; }
+    @keyframes vt-sai { to { opacity: 0; transform: translateY(-8px); } }
+    @keyframes vt-entra { from { opacity: 0; transform: translateY(12px); } }
+
+    /* =========================================================
+       Base
+       ========================================================= */
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { font-size: var(--base); scroll-behavior: smooth; }
-
+    html { font-size: var(--base); scroll-behavior: smooth; scroll-padding-top: var(--topo-altura); -webkit-text-size-adjust: 100%; }
     body {
-      font-family: "Nunito", Arial, sans-serif;
-      color: var(--texto);
-      background: var(--fundo);
-      line-height: 1.7;
-      overflow-x: hidden;
+      font-family: var(--sans); color: var(--tinta); background: var(--papel);
+      line-height: 1.65; overflow-x: hidden;
+      text-rendering: optimizeLegibility;
     }
-
-    h1, h2, h3, .logo, .numero { font-family: "Poppins", "Nunito", Arial, sans-serif; }
-
-    main { overflow-x: clip; }
     img { max-width: 100%; display: block; }
-    a { color: var(--primaria-escura); }
-    :focus-visible { outline: 4px solid var(--ambar); outline-offset: 3px; }
+    a { color: var(--verde); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; border-radius: 2px; }
+    ::selection { background: var(--verde); color: var(--papel); }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.015em; line-height: 1.1; font-optical-sizing: auto; }
+    strong { font-weight: 700; }
 
-    .container { width: min(1160px, 100% - 32px); margin-inline: auto; }
+    .container { width: min(1200px, 100% - 48px); margin-inline: auto; }
 
     .pular {
-      position: absolute; left: -9999px; top: 0;
-      background: var(--primaria); color: #fff; padding: 12px 20px; z-index: 200;
+      position: absolute; left: 16px; top: -100px; z-index: 300;
+      background: var(--tinta); color: var(--papel); padding: 12px 20px; border-radius: var(--r-p);
     }
-    .pular:focus { left: 16px; top: 16px; }
+    .pular:focus { top: 16px; }
 
-    .progresso {
-      position: fixed; top: 0; left: 0; height: 5px; width: 0; z-index: 120;
-      background: var(--grad-destaque);
-    }
+    .ic { width: 1.1em; height: 1.1em; flex: none; }
 
-    /* ---------- Logo 3D (planta) ---------- */
-    .logo-3d { perspective: 420px; display: inline-block; position: relative; flex: none; }
-    .logo-cubo {
-      display: block; position: relative; width: 54px; height: 54px; border-radius: 16px;
-      background: linear-gradient(150deg, #ffffff 0%, #eef9e6 45%, #c9ecb6 100%);
-      transform-style: preserve-3d;
-      transform: rotateX(14deg) rotateY(-22deg);
-      box-shadow:
-        1px 1px 0 #c3e8ae, 2px 2px 0 #aedd94, 3px 3px 0 #97d27a, 4px 4px 0 #7cc35e,
-        5px 5px 0 var(--primaria), 6px 6px 0 var(--primaria-escura),
-        10px 14px 20px rgba(19, 58, 42, .35);
-      animation: logo-girar 7s ease-in-out infinite;
-    }
-    .logo-cubo::after {
-      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-      background: linear-gradient(125deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 40%);
-      mix-blend-mode: soft-light;
-    }
-    .logo-cubo svg { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); transform: translateZ(18px); filter: drop-shadow(2px 3px 2px rgba(19,58,42,.3)); }
-    .folha { animation: folha-balanca 3.2s ease-in-out infinite alternate; }
-    .folha.f-dir { animation-delay: -1.2s; }
-    .folha.f-topo { animation-delay: -2s; }
-    @keyframes folha-balanca { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
-    @keyframes logo-girar {
-      0%, 100% { transform: rotateX(14deg) rotateY(-22deg); }
-      50% { transform: rotateX(8deg) rotateY(18deg) translateY(-2px); }
-    }
-    .faisca {
-      position: absolute; width: 10px; height: 10px; background: var(--ambar); pointer-events: none;
-      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-      animation: piscar 2.4s ease-in-out infinite;
-    }
-    .faisca.s1 { top: -6px; right: -6px; }
-    .faisca.s2 { bottom: 2px; left: -8px; width: 7px; height: 7px; background: var(--primaria-media); animation-delay: -.8s; }
-    .faisca.s3 { top: 10px; right: -12px; width: 6px; height: 6px; animation-delay: -1.6s; }
-    @keyframes piscar { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
+    /* =========================================================
+       Topo: faixa de emergência + cabeçalho
+       ========================================================= */
+    .topo-fixo { position: sticky; top: 0; z-index: 100; }
 
-    /* ---------- Cabeçalho ---------- */
-    header {
-      position: sticky; top: 0; z-index: 100;
-      background: rgba(246, 251, 241, 0.92);
-      backdrop-filter: blur(10px);
-      box-shadow: 0 1px 0 var(--borda);
-    }
-    .topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; }
-    .logo { display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 1.3rem; color: var(--noite); text-decoration: none; }
-    .logo b { color: var(--primaria); }
+    .faixa-emerg { background: var(--tinta); color: var(--papel); font-size: .82rem; }
+    .faixa-emerg .container { display: flex; align-items: center; gap: 6px 20px; min-height: 40px; flex-wrap: wrap; }
+    .faixa-emerg strong { font-weight: 700; }
+    .faixa-emerg a { color: var(--papel); text-decoration: none; display: inline-flex; gap: 6px; align-items: baseline; }
+    .faixa-emerg a b { font-family: var(--serif); font-weight: 600; font-size: 1.05rem; }
+    .faixa-emerg a:hover span { text-decoration: underline; }
 
-    nav ul { list-style: none; display: flex; gap: 4px; }
-    nav a {
-      text-decoration: none; font-weight: 800; color: var(--texto); padding: 8px 14px; border-radius: 999px;
-      transition: background .2s, color .2s;
+    .cabecalho {
+      background: color-mix(in srgb, var(--papel) 94%, transparent);
+      backdrop-filter: saturate(1.2) blur(8px); -webkit-backdrop-filter: saturate(1.2) blur(8px);
+      border-bottom: 1px solid transparent;
+      transition: border-color var(--dur-media) var(--ease-saida);
     }
-    nav a:hover { background: var(--primaria-clara); color: var(--primaria-escura); }
+    .rolou .cabecalho { border-bottom-color: var(--linha); }
+    .cabecalho .container { display: flex; align-items: center; gap: 24px; min-height: 84px; }
+
+    .marca {
+      display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--tinta);
+      font-family: var(--serif); font-weight: 600; font-size: 1.35rem; letter-spacing: -.02em;
+    }
+    .cabecalho .marca { view-transition-name: marca; }
+    .marca svg { width: 30px; height: 30px; color: var(--verde); }
+    .marca em { font-style: italic; font-weight: 500; color: var(--verde); }
+
+    .menu { margin-left: auto; }
+    .menu ul { list-style: none; display: flex; gap: 4px; }
+    .menu a {
+      position: relative; display: block; padding: 10px 12px; color: var(--tinta); text-decoration: none;
+      font-size: .92rem; font-weight: 700;
+    }
+    .menu a::after {
+      content: ""; position: absolute; left: 12px; right: 12px; bottom: 6px; height: 2px; background: var(--terracota);
+      transform: scaleX(0); transform-origin: right;
+      transition: transform var(--dur-media) var(--ease-saida);
+    }
+    .menu a:hover::after, .menu a.atual::after { transform: scaleX(1); transform-origin: left; }
 
     .ferramentas { display: flex; gap: 8px; align-items: center; }
-    .btn-fonte {
-      border: 2px solid var(--primaria); background: var(--branco); color: var(--primaria-escura);
-      font: inherit; font-weight: 800; border-radius: 10px; min-width: 48px; min-height: 48px; cursor: pointer;
-      transition: background-color .2s;
+    .btn-fonte, .menu-toggle {
+      position: relative; display: inline-grid; place-items: center; min-width: 48px; min-height: 48px;
+      border: 1px solid var(--linha-forte); background: transparent; color: var(--tinta);
+      font: 700 .95rem/1 var(--sans); border-radius: var(--r-p); cursor: pointer;
+      transition: background-color var(--dur-rapida) var(--ease-saida), transform var(--dur-rapida) var(--ease-saida);
     }
-    .btn-fonte:hover { background: var(--primaria-clara); }
-    .menu-toggle { display: none; }
+    .btn-fonte:hover, .menu-toggle:hover { background: var(--papel-2); }
+    .btn-fonte:active, .menu-toggle:active { transform: scale(.96); }
 
-    /* ---------- Botões ---------- */
+    /* Dica: demora para aparecer, some na hora */
+    .dica {
+      position: absolute; top: calc(100% + 8px); left: 50%; z-index: 5;
+      transform: translate(-50%, -4px); opacity: 0; pointer-events: none; white-space: nowrap;
+      background: var(--tinta); color: var(--papel); font: 400 .78rem/1.2 var(--sans); padding: 7px 10px; border-radius: var(--r-p);
+      transition: none;
+    }
+    .btn-fonte:hover .dica, .btn-fonte:focus-visible .dica {
+      opacity: 1; transform: translate(-50%, 0);
+      transition: opacity var(--dur-rapida) var(--ease-saida) 450ms, transform var(--dur-rapida) var(--ease-saida) 450ms;
+    }
+
+    .menu-toggle { display: none; gap: 8px; grid-auto-flow: column; padding: 0 14px; }
+    .menu-toggle .barras { width: 18px; height: 12px; position: relative; }
+    .menu-toggle .barras::before, .menu-toggle .barras::after {
+      content: ""; position: absolute; left: 0; right: 0; height: 2px; background: currentColor; border-radius: 2px;
+      transition: transform var(--dur-media) var(--ease-saida);
+    }
+    .menu-toggle .barras::before { top: 2px; }
+    .menu-toggle .barras::after { bottom: 2px; }
+    .menu-toggle[aria-expanded="true"] .barras::before { transform: translateY(3px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] .barras::after { transform: translateY(-3px) rotate(-45deg); }
+
+    /* =========================================================
+       Botões
+       ========================================================= */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none;
-      padding: 14px 26px; border-radius: 10px; border: 2px solid transparent; cursor: pointer;
-      font: inherit; font-weight: 700; min-height: 54px; transition: background-color .2s, color .2s, border-color .2s;
+      display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 26px;
+      border-radius: var(--r-p); border: 1px solid transparent; cursor: pointer; text-decoration: none;
+      font: 700 1rem/1 var(--sans);
+      transition: background-color var(--dur-rapida) var(--ease-saida), transform var(--dur-rapida) var(--ease-saida);
     }
-    .btn svg { width: 18px; height: 18px; flex: none; }
-    .btn-destaque { background: var(--ambar); color: var(--noite); }
-    .btn-destaque:hover { background: #ffc94d; }
-    .btn-contorno { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
-    .btn-contorno:hover { border-color: #fff; background: rgba(255,255,255,.08); }
-    .btn-primario { background: var(--primaria); color: #fff; }
-    .btn-primario:hover { background: var(--primaria-escura); }
+    .btn:active { transform: scale(.98); }
+    .btn .seta { transition: transform var(--dur-media) var(--ease-saida); }
+    .btn:hover .seta { transform: translateX(4px); }
+    .btn-verde { background: var(--verde); color: var(--papel); }
+    .btn-verde:hover { background: var(--verde-2); }
+    .btn-linha { background: transparent; color: var(--tinta); border-color: var(--linha-forte); }
+    .btn-linha:hover { background: var(--papel-2); }
+    .btn-alerta { background: var(--alerta); color: #fff; }
+    .btn-alerta:hover { background: #821d14; }
 
-    /* ---------- Hero ---------- */
-    .hero {
-      position: relative; overflow: hidden; color: #fff;
-      padding: 72px 0 140px;
-      /* Foto do parque ao fundo, escurecida à esquerda para o texto ficar legível */
-      background:
-        radial-gradient(circle at 88% 0%, rgba(255,222,110,.35) 0%, transparent 40%),
-        linear-gradient(90deg, rgba(19,58,42,.92) 0%, rgba(19,58,42,.74) 38%, rgba(19,58,42,.25) 70%, rgba(19,58,42,.08) 100%),
-        linear-gradient(0deg, rgba(19,58,42,.55) 0%, transparent 30%),
-        url("imagens/parque-ilustracao.webp") center 20% / cover no-repeat,
-        var(--noite);
-    }
-    .grade-pontos {
-      position: absolute; inset: 0; pointer-events: none; opacity: .12;
-      background-image: radial-gradient(#fff 1.5px, transparent 1.5px); background-size: 28px 28px;
-      mask-image: linear-gradient(90deg, #000 0%, transparent 60%);
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 60%);
-    }
-    .hero .grade { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: center; }
-    .selo {
-      display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,.1); border: 2px solid rgba(255,255,255,.25);
-      color: #fff; font-weight: 800; padding: 6px 18px; border-radius: 999px; margin-bottom: 22px; font-size: 0.88rem;
-      text-transform: uppercase; letter-spacing: .08em;
-    }
-    .selo::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--ambar); animation: pulsar 1.8s infinite; }
-    @keyframes pulsar { 0%,100% { box-shadow: 0 0 0 0 rgba(255,184,28,.8); } 50% { box-shadow: 0 0 0 8px rgba(255,184,28,0); } }
+    /* =========================================================
+       Hero
+       ========================================================= */
+    .hero { padding: clamp(40px, 7vw, 96px) 0 clamp(48px, 6vw, 80px); }
+    .hero-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+    .sobrelinha { color: var(--tinta-2); font-size: .95rem; margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
+    .sobrelinha::before { content: ""; width: 40px; height: 1px; background: var(--tinta); }
 
-    .hero h1 {
-      font-size: clamp(2.2rem, 5.4vw, 3.7rem); line-height: 1.1; margin-bottom: 22px; font-weight: 800;
-      text-shadow: 0 1px 0 rgba(0,0,0,.25), 0 6px 18px rgba(0,0,0,.25);
-    }
-    .destaque { color: var(--ambar); position: relative; white-space: nowrap; }
-    .destaque svg { position: absolute; left: 0; right: 0; bottom: -10px; width: 100%; height: 14px; }
-    .hero p { font-size: 1.18rem; color: #e8f6de; margin-bottom: 36px; max-width: 36ch; }
-    .acoes { display: flex; flex-wrap: wrap; gap: 18px; }
+    .hero h1 { font-size: clamp(2.1rem, 4.8vw, 3.7rem); line-height: 1.02; letter-spacing: -.028em; margin-bottom: 40px; }
+    .hero h1 em { font-style: italic; color: var(--verde); font-weight: 400; }
+    .h1-linha { display: block; overflow: hidden; padding-bottom: .16em; margin-bottom: -.1em; }
+    .h1-linha > span { display: block; }
 
-    /* Cartões de dicas em 3D */
-    .pilha-3d { position: relative; height: 470px; perspective: 1300px; }
-    .pilha {
-      position: absolute; inset: 0; transform-style: preserve-3d;
-      transform: rotateY(-18deg) rotateX(8deg); transition: transform .4s ease-out;
-    }
-    .camada-z { position: absolute; transform-style: preserve-3d; }
-    /* Alinhados à direita para não cobrir o casal da imagem de fundo */
-    .camada-z.c1 { top: 10px; right: 50px; transform: translateZ(40px); }
-    .camada-z.c2 { top: 165px; right: -30px; transform: translateZ(130px); }
-    .camada-z.c3 { top: 320px; right: 80px; transform: translateZ(70px); }
-    .cartao-dica {
-      width: 320px; display: flex; gap: 16px; align-items: center; padding: 20px 22px; border-radius: 22px;
-      background: rgba(255,255,255,.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255,255,255,.7); color: var(--texto);
-      box-shadow: 0 30px 50px rgba(10,30,20,.35), inset 0 1px 0 #fff;
-      animation: flutuar 5s ease-in-out infinite; position: relative; overflow: hidden;
-    }
-    .cartao-dica::after {
-      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--cor, var(--primaria));
-    }
-    .c2 .cartao-dica { animation-delay: -1.7s; --cor: var(--ambar); }
-    .c3 .cartao-dica { animation-delay: -3.3s; --cor: var(--alerta); }
-    .cartao-dica .ic {
-      flex: none; width: 58px; height: 58px; border-radius: 16px; display: grid; place-items: center; font-size: 1.7rem;
-      background: linear-gradient(145deg, #f4fbee, #cfeebd); box-shadow: 3px 3px 0 var(--primaria-media);
-    }
-    .c2 .cartao-dica .ic { background: linear-gradient(145deg, #fffaf0, #ffe6a6); box-shadow: 3px 3px 0 #ffd36b; }
-    .c3 .cartao-dica .ic { background: linear-gradient(145deg, #fff7f6, #fbd5d0); box-shadow: 3px 3px 0 #f3b2aa; }
-    .cartao-dica small { display: block; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--primaria); }
-    .c2 .cartao-dica small { color: var(--ambar-escuro); }
-    .c3 .cartao-dica small { color: var(--alerta); }
-    .cartao-dica strong { display: block; font-family: "Poppins", sans-serif; font-size: 1.08rem; line-height: 1.25; color: var(--noite); }
-    .cartao-dica span.txt { display: block; font-size: .92rem; color: var(--texto-suave); line-height: 1.4; }
-    .brilho-sol {
-      position: absolute; width: 260px; height: 260px; right: 8%; top: -40px; border-radius: 50%; pointer-events: none;
-      background: radial-gradient(circle, rgba(255,226,120,.55), rgba(255,200,60,0) 70%);
-      transform: translateZ(-80px);
-    }
-    @keyframes flutuar { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .lead { font-size: 1.2rem; max-width: 34ch; color: var(--tinta-2); margin-bottom: 36px; }
+    .acoes { display: flex; flex-wrap: wrap; gap: 14px; }
 
-    /* Folhas caindo em 3D */
-    .folhas { position: absolute; inset: 0; overflow: hidden; pointer-events: none; perspective: 600px; }
-    .folha-cai {
-      position: absolute; top: -40px; width: var(--t); height: calc(var(--t) * .55);
-      background: linear-gradient(135deg, var(--c1), var(--c2)); border-radius: 0 100% 0 100%;
-      opacity: .9; animation: cair var(--d) linear var(--atraso) infinite;
-      box-shadow: inset -2px -2px 0 rgba(0,0,0,.08);
+    /* Vídeo do topo: cenas com fotos reais e as dicas do site por cima */
+    .filme-bloco { margin: 0; }
+    .filme {
+      --cena: 6500ms;
+      position: relative; aspect-ratio: 5 / 4; overflow: hidden; isolation: isolate;
+      border-radius: var(--r-g); background: var(--tinta); color: var(--papel);
     }
-    @keyframes cair {
-      0% { transform: translate3d(0, -40px, 0) rotateX(0) rotateY(0) rotateZ(0); }
-      50% { transform: translate3d(calc(var(--deriva) * .5), 420px, 60px) rotateX(360deg) rotateY(180deg) rotateZ(120deg); }
-      100% { transform: translate3d(var(--deriva), 900px, 0) rotateX(720deg) rotateY(360deg) rotateZ(260deg); }
+    .cena { position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s var(--ease-meio); }
+    .cena.ativa { opacity: 1; z-index: 2; }
+    .cena.saindo { z-index: 1; }
+    .cena img { width: 100%; height: 100%; object-fit: cover; object-position: var(--origem, 50% 50%); transform-origin: var(--origem, 50% 50%); }
+    .cena.ativa img, .cena.saindo img { animation: var(--kb, kb-entra) calc(var(--cena) + 1600ms) linear forwards; }
+    @keyframes kb-entra { from { transform: scale(1.03); } to { transform: scale(1.16) translate3d(-1.5%, -1%, 0); } }
+    @keyframes kb-sai { from { transform: scale(1.16) translate3d(1.5%, 1%, 0); } to { transform: scale(1.03); } }
+    .cena::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(18, 24, 20, .45) 0%, rgba(18, 24, 20, 0) 22%, rgba(18, 24, 20, 0) 42%, rgba(18, 24, 20, .86) 100%);
     }
+    .legenda { position: absolute; z-index: 1; left: clamp(18px, 3vw, 32px); right: clamp(18px, 3vw, 32px); bottom: clamp(18px, 3vw, 30px); }
+    .legenda small {
+      display: inline-block; margin-bottom: 8px; font-weight: 700; font-size: .8rem; color: #f2bda3;
+      opacity: 0; transform: translateY(8px); transition: opacity 500ms var(--ease-saida), transform 500ms var(--ease-saida);
+    }
+    .legenda p { font: 500 clamp(1.3rem, 2.3vw, 1.85rem)/1.18 var(--serif); letter-spacing: -.012em; }
+    .legenda .ln { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.06em; }
+    .legenda .ln > span { display: block; transform: translateY(110%); transition: transform 900ms var(--ease-saida); }
+    .cena.ativa .legenda small { opacity: 1; transform: none; transition-delay: 350ms; }
+    .cena.ativa .legenda .ln > span { transform: none; transition-delay: calc(480ms + var(--l, 0) * 100ms); }
 
-    .onda { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 100px; }
+    .filme-barras { position: absolute; z-index: 3; top: 10px; left: 14px; right: 14px; display: flex; gap: 6px; }
+    .filme-barras button { flex: 1; padding: 10px 0; border: 0; background: none; cursor: pointer; }
+    .filme-barras button span { display: block; height: 4px; border-radius: 4px; overflow: hidden; background: rgba(244, 238, 226, .35); }
+    .filme-barras button span::before { content: ""; display: block; height: 100%; background: var(--papel); transform: scaleX(0); transform-origin: left; }
+    .filme-barras button:hover span { background: rgba(244, 238, 226, .55); }
+    .filme-barras .feita span::before { transform: scaleX(1); }
+    .filme-barras .ativa span::before { animation: encher var(--cena) linear forwards; }
+    @keyframes encher { to { transform: scaleX(1); } }
+    .filme.pausado *, .filme.fora *, .filme.oculto * { animation-play-state: paused !important; }
+    .filme.pausado *::before, .filme.fora *::before, .filme.oculto *::before { animation-play-state: paused !important; }
 
-    /* Faixa */
-    .faixa {
-      background: var(--primaria); color: #fff; transform: rotate(-1.2deg); margin: -30px -20px 0;
-      position: relative; z-index: 5; overflow: hidden; box-shadow: 0 10px 0 var(--primaria-escura);
+    .filme-controles { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+    .filme-controles button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 48px; min-height: 48px; padding: 0 12px;
+      border: 1px solid var(--linha-forte); border-radius: var(--r-p); background: transparent; color: var(--tinta);
+      font: 700 .9rem/1 var(--sans); cursor: pointer;
+      transition: background-color var(--dur-rapida) var(--ease-saida), transform var(--dur-rapida) var(--ease-saida);
     }
-    .faixa-trilho { display: flex; width: max-content; animation: rolar 32s linear infinite; }
-    .faixa span { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 1.15rem; padding: 12px 22px; white-space: nowrap; text-transform: uppercase; letter-spacing: .06em; }
-    .faixa span::after { content: "✦"; margin-left: 44px; color: var(--ambar); }
-    @keyframes rolar { to { transform: translateX(-50%); } }
+    .filme-controles button:hover { background: var(--papel-2); }
+    .filme-controles button:active { transform: scale(.96); }
+    .filme-status { margin-left: auto; font-family: var(--serif); font-style: italic; font-size: .9rem; color: var(--tinta-2); text-align: right; }
+    figcaption { font-family: var(--serif); font-style: italic; font-size: .9rem; color: var(--tinta-2); margin-top: 12px; line-height: 1.45; }
+    figcaption b { font-style: normal; font-family: var(--sans); font-weight: 700; font-size: .78rem; color: var(--terracota); margin-right: 8px; letter-spacing: .02em; }
 
-    /* ---------- Inclinação 3D (cards) ---------- */
-    .tilt { transform-style: preserve-3d; transition: transform .25s ease, box-shadow .25s ease; will-change: transform; }
-    .tilt .profundo { transform: translateZ(36px); }
+    .foto { position: relative; overflow: hidden; border-radius: var(--r-p); background: var(--papel-2); }
+    .foto img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Pilares */
-    .pilares { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 70px; perspective: 1000px; }
-    .pilar {
-      background: var(--branco); border-radius: var(--raio); padding: 26px 22px; box-shadow: var(--sombra);
-      border: 1px solid var(--borda); position: relative;
+    /* Sumário do "caderno" */
+    .sumario {
+      list-style: none; display: grid; grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--tinta); margin-top: clamp(48px, 7vw, 88px);
     }
-    .pilar .emoji {
-      width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center; font-size: 1.7rem; margin-bottom: 14px;
-      background: linear-gradient(145deg, #fff, var(--primaria-clara));
-      box-shadow: 4px 4px 0 var(--primaria-media), 8px 10px 16px rgba(19,58,42,.15);
+    .sumario li { border-bottom: 1px solid var(--linha); }
+    .sumario li:not(:nth-child(4n+1)) { border-left: 1px solid var(--linha); }
+    .sumario a {
+      position: relative; display: flex; align-items: baseline; gap: 14px; padding: 18px 18px 18px 16px;
+      color: var(--tinta); text-decoration: none; font-weight: 700; overflow: hidden; isolation: isolate;
     }
-    .pilar strong { display: block; font-family: "Poppins", sans-serif; font-size: 1.08rem; line-height: 1.3; color: var(--noite); }
-    .pilar small { color: var(--texto-suave); font-size: .95rem; line-height: 1.45; display: block; margin-top: 6px; }
+    .sumario a::before {
+      content: ""; position: absolute; inset: 0; z-index: -1; background: var(--verde-claro);
+      transform: scaleY(0); transform-origin: bottom;
+      transition: transform var(--dur-media) var(--ease-saida);
+    }
+    .sumario a:hover::before { transform: scaleY(1); }
+    .sumario .n { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--terracota); font-size: .95rem; }
+    .sumario .ic { margin-left: auto; align-self: center; opacity: 0; transform: translateX(-6px); transition: opacity var(--dur-rapida) var(--ease-saida), transform var(--dur-media) var(--ease-saida); }
+    .sumario a:hover .ic { opacity: 1; transform: none; }
 
-    /* ---------- Seções ---------- */
-    section { padding: 88px 0; position: relative; }
-    .titulo-secao { text-align: center; margin-bottom: 52px; }
-    .titulo-secao.esquerda { text-align: left; margin-bottom: 26px; }
-    .titulo-secao.esquerda p { margin-inline: 0; }
-    .etiqueta-secao {
-      display: inline-block; font-weight: 800; font-size: .82rem; letter-spacing: .12em; text-transform: uppercase;
-      color: var(--primaria-escura); background: var(--primaria-clara); padding: 6px 16px; border-radius: 999px; margin-bottom: 14px;
-    }
-    .titulo-secao h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); color: var(--noite); line-height: 1.15; margin-bottom: 14px; font-weight: 800; }
-    .titulo-secao h2::after {
-      content: ""; display: block; width: 80px; height: 7px; border-radius: 99px; background: var(--grad-destaque);
-      margin: 16px auto 0;
-    }
-    .titulo-secao.esquerda h2::after { margin-left: 0; }
-    .titulo-secao p { color: var(--texto-suave); max-width: 60ch; margin-inline: auto; font-size: 1.05rem; }
+    /* =========================================================
+       Seções e cabeçalho de seção
+       ========================================================= */
+    section { padding: clamp(64px, 9vw, 120px) 0; }
+    .cab { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 10fr); gap: 24px; border-top: 1px solid var(--tinta); padding-top: 20px; margin-bottom: clamp(36px, 5vw, 64px); }
+    .cab .num { font-family: var(--serif); font-style: italic; color: var(--terracota); font-size: 1.05rem; padding-top: 6px; }
+    .cab h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); margin-bottom: 14px; max-width: 18ch; }
+    .cab p { color: var(--tinta-2); font-size: 1.08rem; max-width: 52ch; }
 
-    .alt { background: var(--branco); }
+    /* 01 Sobre */
+    .sobre-texto { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 2.1rem); line-height: 1.3; letter-spacing: -.01em; max-width: 30ch; margin: 0 0 clamp(40px, 6vw, 72px) calc(2 / 12 * 100% + 4px); }
+    .sobre-texto strong { font-weight: 600; color: var(--verde); }
+    .definicoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-left: calc(2 / 12 * 100% + 4px); }
+    .definicoes div { border-top: 1px solid var(--linha-forte); padding-top: 16px; }
+    .definicoes dt { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; margin-bottom: 8px; }
+    .definicoes dd { color: var(--tinta-2); }
 
-    /* Fotos com moldura 3D */
-    .com-foto { display: grid; grid-template-columns: 1fr 1.1fr; gap: 60px; align-items: center; }
-    .foto-moldura { position: relative; perspective: 1000px; }
-    .foto-moldura .camada {
-      position: relative; border-radius: 30px; transform-style: preserve-3d;
-      transform: rotateY(8deg) rotateX(3deg); transition: transform .5s ease;
+    /* 02 Cuidados: abas */
+    .cuidados { background: var(--cartao); }
+    .abas-lista { display: none; }
+    .js .abas-lista {
+      position: relative; display: flex; gap: 4px; padding: 5px; margin-bottom: 40px;
+      border: 1px solid var(--linha-forte); border-radius: 999px; width: max-content; max-width: 100%;
+      overflow-x: auto; scrollbar-width: none;
     }
-    .foto-moldura:hover .camada { transform: rotateY(0) rotateX(0); }
-    .foto-moldura.inverter .camada { transform: rotateY(-8deg) rotateX(3deg); }
-    .foto-moldura.inverter:hover .camada { transform: none; }
-    .foto-moldura .camada::before {
-      content: ""; position: absolute; inset: 0; border-radius: 30px; background: var(--grad-primaria);
-      transform: translateZ(-40px) translate(18px, 18px);
+    .abas-lista::-webkit-scrollbar { display: none; }
+    .abas-indicador {
+      position: absolute; top: 5px; bottom: 5px; left: 0; width: 0; border-radius: 999px; background: var(--verde);
     }
-    .foto-moldura.inverter .camada::before { background: linear-gradient(135deg, var(--ambar), var(--ambar-escuro)); transform: translateZ(-40px) translate(-18px, 18px); }
-    .foto-moldura img {
-      position: relative; width: 100%; max-height: 520px; object-fit: cover; border-radius: 30px; border: 6px solid #fff;
-      box-shadow: var(--sombra-forte);
+    .abas-lista.pronta .abas-indicador { transition: transform var(--dur-media) var(--ease-saida), width var(--dur-media) var(--ease-saida); }
+    .aba {
+      position: relative; z-index: 1; flex: none; min-height: 48px; padding: 0 20px; border: 0; border-radius: 999px;
+      background: transparent; color: var(--tinta); font: 700 .95rem/1 var(--sans); cursor: pointer;
+      transition: color var(--dur-media) var(--ease-saida);
     }
+    .aba[aria-selected="true"] { color: var(--papel); }
+    .aba:not([aria-selected="true"]):hover { color: var(--verde); }
 
-    /* Sobre */
-    .sobre .grade { display: grid; gap: 16px; }
-    .bloco {
-      display: flex; gap: 18px; align-items: flex-start; background: var(--fundo); border-radius: var(--raio); padding: 22px 24px;
-      border-left: 7px solid var(--primaria); transition: transform .2s, box-shadow .2s;
+    .painel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; padding: 8px 0 32px; }
+    .painel[hidden] { display: none; }
+    .painel + .painel { border-top: 1px solid var(--linha); padding-top: 40px; }
+    .js .painel + .painel { border-top: 0; padding-top: 8px; }
+    .painel.entrando { animation: painel-entra var(--dur-lenta) var(--ease-saida); }
+    @keyframes painel-entra { from { opacity: 0; transform: translateY(10px); } }
+    .painel h3 { font-size: clamp(2rem, 4vw, 3rem); }
+    .painel .tema { display: block; font-family: var(--sans); font-size: .85rem; color: var(--tinta-2); letter-spacing: 0; margin-bottom: 10px; }
+    .painel ol { list-style: none; counter-reset: item; }
+    .painel li {
+      counter-increment: item; display: grid; grid-template-columns: 3rem 1fr; gap: 12px; align-items: baseline;
+      padding: 18px 0; border-bottom: 1px solid var(--linha); font-size: 1.12rem;
     }
-    .bloco:hover { transform: translateX(6px); box-shadow: var(--sombra); }
-    .bloco .ic { flex: none; font-size: 1.7rem; width: 56px; height: 56px; border-radius: 16px; background: #fff; display: grid; place-items: center; box-shadow: 3px 3px 0 var(--primaria-media); }
-    .bloco h3 { color: var(--noite); margin-bottom: 4px; font-size: 1.15rem; }
+    .painel li:first-child { border-top: 1px solid var(--linha); }
+    .painel li::before { content: counter(item, decimal-leading-zero); font-family: var(--serif); font-style: italic; color: var(--terracota); font-size: 1rem; }
 
-    /* Cuidados */
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; perspective: 1200px; }
-    .card {
-      background: var(--branco); border-radius: 26px; padding: 32px 28px; box-shadow: var(--sombra);
-      border: 1px solid var(--borda); position: relative; overflow: hidden;
-    }
-    .card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 7px; background: var(--grad-destaque); }
-    .card .emoji {
-      width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; font-size: 2.1rem; margin-bottom: 18px;
-      background: linear-gradient(145deg, #fff, var(--primaria-clara));
-      box-shadow: 5px 5px 0 var(--primaria-media), 10px 14px 20px rgba(19,58,42,.15);
-    }
-    .card h3 { font-size: 1.28rem; color: var(--noite); margin-bottom: 10px; }
-    .card ul { list-style: none; color: var(--texto-suave); display: grid; gap: 6px; }
-    .card li { display: flex; gap: 10px; }
-    .card li::before { content: "✓"; color: var(--primaria); font-weight: 900; }
+    /* 03 Golpes */
+    .golpes { background: var(--verde-2); color: var(--papel); }
+    .golpes .cab { border-top-color: rgba(244, 238, 226, .5); }
+    .golpes .cab .num { color: #e9a383; }
+    .golpes .cab p { color: #d9dccf; }
+    .golpes-grade { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+    .regras { list-style: none; counter-reset: regra; }
+    .regras li { counter-increment: regra; display: grid; grid-template-columns: 3rem 1fr; gap: 12px; padding: 20px 0; border-top: 1px solid rgba(244, 238, 226, .22); font-size: 1.1rem; }
+    .regras li::before { content: counter(regra); font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1.1; color: #e9a383; }
+    .golpes figcaption { color: #d9dccf; }
+    .golpes figcaption b { color: #e9a383; }
 
-    /* Golpes (seção escura) */
-    .escura { background: linear-gradient(160deg, var(--noite-2), var(--noite)); color: #fff; overflow: hidden; }
-    .escura .titulo-secao h2 { color: #fff; }
-    .escura .titulo-secao p { color: #e8f6de; }
-    .escura .etiqueta-secao { background: var(--ambar); color: var(--noite); }
-    .golpes ul { list-style: none; display: grid; gap: 14px; margin-top: 8px; }
-    .golpes li {
-      display: flex; gap: 14px; align-items: flex-start; background: rgba(255,255,255,.06);
-      border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 14px 18px;
-    }
-    .golpes li::before {
-      content: "!"; flex: none; width: 34px; height: 34px; border-radius: 10px; background: var(--ambar); color: var(--noite);
-      display: grid; place-items: center; font-weight: 900; box-shadow: 0 4px 0 var(--ambar-escuro);
-    }
-
-    /* Alerta */
+    /* Sinais de alerta */
+    .alerta { padding-bottom: 0; }
     .alerta-caixa {
-      background: var(--branco); border-radius: 32px; padding: 48px; border: 2px solid #f3c9c4;
-      display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; box-shadow: 0 10px 0 #f3c9c4, var(--sombra-forte);
-      position: relative; overflow: hidden;
+      display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 64px);
+      background: var(--cartao); border-top: 6px solid var(--alerta); border-radius: 0 0 var(--r-g) var(--r-g);
+      padding: clamp(28px, 5vw, 56px);
     }
-    .alerta-caixa::before {
-      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--alerta);
-    }
-    .alerta-caixa h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.15; margin-bottom: 14px; font-weight: 800; color: var(--alerta); }
-    .alerta-caixa p { color: var(--texto-suave); font-size: 1.05rem; }
-    .alerta-caixa .ligar {
-      display: inline-flex; margin-top: 22px; background: var(--alerta); color: #fff; font-weight: 800; text-decoration: none;
-      padding: 14px 24px; border-radius: 10px; font-size: 1.08rem; transition: background-color .2s;
-      align-items: center; gap: 10px;
-    }
-    .alerta-caixa .ligar svg { width: 18px; height: 18px; }
-    .alerta-caixa .ligar:hover { background: #8f1c13; }
-    .alerta-caixa ul { list-style: none; display: grid; gap: 12px; }
-    .alerta-caixa li {
-      background: #fff6f5; border-radius: 14px; padding: 13px 18px; font-weight: 800;
-      display: flex; gap: 12px; align-items: center; border: 1px solid #f6dcd8;
-    }
-    .alerta-caixa li::before { content: "⚠"; color: var(--alerta); font-size: 1.2rem; }
+    .alerta-caixa h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); color: var(--alerta); margin-bottom: 14px; }
+    .alerta-caixa p { color: var(--tinta-2); margin-bottom: 26px; }
+    .alerta-caixa ul { list-style: none; }
+    .alerta-caixa li { display: flex; gap: 14px; padding: 15px 0; border-bottom: 1px solid var(--linha); font-weight: 700; }
+    .alerta-caixa li:first-child { padding-top: 0; }
+    .alerta-caixa li::before { content: ""; flex: none; width: 10px; height: 10px; margin-top: .55em; background: var(--alerta); border-radius: 50%; }
 
-    /* Telefones */
-    .telefones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; perspective: 1000px; }
-    .telefone {
-      text-align: center; color: var(--texto); background: var(--branco); border-radius: 26px; padding: 30px 18px; text-decoration: none;
-      border: 1px solid var(--borda); box-shadow: 0 8px 0 var(--primaria-media), var(--sombra); position: relative;
+    /* 04 Telefones: cartão de geladeira */
+    .cartao-geladeira {
+      position: relative; background: var(--cartao); border: 2px dashed var(--linha-forte); border-radius: var(--r-g);
+      padding: clamp(24px, 4vw, 48px); max-width: 920px;
     }
-    .telefone .numero {
-      display: block; font-size: 3.2rem; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; color: var(--primaria);
-      text-shadow: 1px 1px 0 var(--primaria-media), 2px 2px 0 var(--primaria-media), 3px 3px 0 var(--primaria-media), 4px 6px 10px rgba(19,58,42,.2);
+    .recorte {
+      position: absolute; top: -14px; left: 28px; background: var(--papel); padding: 0 10px; font-size: .82rem; color: var(--tinta-2);
     }
-    .telefone .nome { display: block; font-weight: 800; font-size: 1.1rem; margin-top: 6px; color: var(--noite); }
-    .telefone small { display: block; color: var(--texto-suave); font-size: .92rem; }
-    .telefone .toque {
-      display: inline-block; margin-top: 14px; background: var(--primaria-clara); color: var(--primaria-escura); border-radius: 999px; padding: 4px 14px;
-      font-weight: 800; font-size: .85rem;
+    .cartao-geladeira h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 6px; }
+    .cartao-geladeira > p { color: var(--tinta-2); margin-bottom: 24px; }
+    .tel-lista { list-style: none; border-top: 1px solid var(--tinta); }
+    .tel {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 8px 24px; align-items: center;
+      padding: 16px 12px; margin: 0 -12px; border-bottom: 1px solid var(--linha); color: var(--tinta); text-decoration: none;
+      border-radius: var(--r-p);
+      transition: background-color var(--dur-rapida) var(--ease-saida);
     }
-    .telefone.urgente { box-shadow: 0 8px 0 #f3c9c4, var(--sombra); border-color: #f3c9c4; }
-    .telefone.urgente .numero { color: var(--alerta); text-shadow: 1px 1px 0 #f3c9c4, 2px 2px 0 #f3c9c4, 3px 3px 0 #f3c9c4, 4px 6px 10px rgba(180,35,24,.2); }
-    .telefone.urgente .toque { background: #fde8e6; color: var(--alerta); }
+    .tel:hover { background: var(--verde-claro); }
+    .tel .numero { min-width: 2.05em; font-family: var(--serif); font-weight: 600; font-size: clamp(2.4rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -.03em; color: var(--verde); font-variant-numeric: lining-nums; }
+    .tel.urgente .numero { color: var(--alerta); }
+    .tel .nome { display: block; font-weight: 700; font-size: 1.1rem; }
+    .tel small { display: block; color: var(--tinta-2); font-size: .92rem; }
+    .tel .ligar { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; font-size: .92rem; color: var(--verde); }
+    .tel.urgente .ligar { color: var(--alerta); }
+    .tel .ligar .ic { transition: transform var(--dur-media) var(--ease-saida); }
+    .tel:hover .ligar .ic { transform: rotate(-12deg) scale(1.1); }
+    .cartao-rodape { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center; margin-top: 28px; }
+    .cartao-rodape small { color: var(--tinta-2); }
 
-    /* Direitos */
-    .direitos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; perspective: 1000px; }
-    .direito {
-      display: flex; gap: 18px; background: #fff; border-radius: var(--raio); padding: 26px; box-shadow: var(--sombra);
-      border: 1px solid var(--borda);
-    }
-    .direito .check {
-      flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--primaria); color: #fff;
-      display: grid; place-items: center; font-weight: 900; font-size: 1.3rem; box-shadow: 4px 4px 0 var(--primaria-escura);
-    }
+    /* 05 Direitos */
+    .direitos { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 48px; margin-left: calc(2 / 12 * 100% + 4px); }
+    .direitos li { padding: 22px 0; border-top: 1px solid var(--linha-forte); }
+    .direitos strong { display: block; font-family: var(--serif); font-weight: 600; font-size: 1.3rem; line-height: 1.25; margin-bottom: 6px; }
+    .direitos span { color: var(--tinta-2); }
 
     /* Galeria */
-    .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; perspective: 1200px; }
-    .galeria figure { position: relative; border-radius: 26px; overflow: hidden; box-shadow: var(--sombra-forte); background: #000; }
-    .galeria img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: transform .6s, opacity .3s; }
-    .galeria figure:hover img { transform: scale(1.06); opacity: .92; }
-    .galeria figcaption {
-      position: absolute; left: 16px; right: 16px; bottom: 16px; padding: 14px 18px; border-radius: 16px;
-      background: rgba(19,58,42,.85); backdrop-filter: blur(4px); color: #fff; font-weight: 800; font-size: 1rem;
-      border-left: 5px solid var(--ambar);
-    }
+    .galeria-secao { padding-top: 0; }
+    .galeria { display: grid; grid-template-columns: 5fr 4fr 3fr; gap: clamp(16px, 3vw, 36px); align-items: start; }
+    .galeria figure { margin: 0; }
+    .galeria figure:nth-child(2) { margin-top: clamp(40px, 8vw, 120px); }
+    .galeria figure:nth-child(3) { margin-top: clamp(16px, 3vw, 40px); }
+    .galeria .foto { aspect-ratio: 4 / 5; }
+    .galeria figure:nth-child(1) .foto { aspect-ratio: 5 / 6; }
+    .galeria .foto img { transition: transform 1.2s var(--ease-saida); }
+    .galeria figure:hover .foto img { transform: scale(1.04); }
+    .galeria-titulo { font-size: clamp(1.8rem, 4vw, 3rem); max-width: 14ch; margin-bottom: 32px; }
+    .galeria-titulo em { font-style: italic; color: var(--verde); font-weight: 400; }
 
-    /* FAQ */
-    .faq { max-width: 860px; margin-inline: auto; display: grid; gap: 16px; }
-    details {
-      background: var(--branco); border: 2px solid var(--borda); border-radius: 20px; padding: 4px 26px;
-      transition: border-color .2s, box-shadow .2s;
+    /* 06 Dúvidas */
+    .duvidas { background: var(--cartao); }
+    .faq { margin-left: calc(2 / 12 * 100% + 4px); border-top: 1px solid var(--tinta); }
+    .pergunta { border-bottom: 1px solid var(--linha-forte); }
+    .pergunta h3 { font-size: inherit; letter-spacing: 0; }
+    .pergunta button {
+      width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 24px; text-align: left;
+      padding: 24px 0; background: none; border: 0; color: var(--tinta); cursor: pointer;
+      font: 500 clamp(1.2rem, 2vw, 1.45rem)/1.3 var(--serif);
     }
-    details[open] { border-color: var(--primaria); box-shadow: 0 8px 0 var(--primaria-clara), var(--sombra); }
-    summary { cursor: pointer; font-weight: 800; font-size: 1.08rem; padding: 18px 0; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after {
-      content: "+"; flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--primaria); color: #fff;
-      display: grid; place-items: center; font-size: 1.5rem; transition: transform .3s; box-shadow: 3px 3px 0 var(--primaria-escura);
+    .pergunta button:hover { color: var(--verde); }
+    .mais {
+      flex: none; position: relative; width: 44px; height: 44px; border: 1px solid var(--linha-forte); border-radius: 50%;
+      transition: background-color var(--dur-media) var(--ease-saida), border-color var(--dur-media) var(--ease-saida);
     }
-    details[open] summary::after { transform: rotate(45deg); }
-    details p { padding-bottom: 20px; color: var(--texto-suave); }
+    .mais::before, .mais::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 16px; height: 2px; margin: -1px 0 0 -8px; background: currentColor; border-radius: 2px;
+      transition: transform var(--dur-media) var(--ease-saida);
+    }
+    .mais::after { transform: rotate(90deg); }
+    .pergunta.aberta .mais { background: var(--verde); border-color: var(--verde); color: var(--papel); }
+    .pergunta.aberta .mais::after { transform: rotate(0deg); }
+    .resposta p { padding: 0 0 26px; max-width: 62ch; color: var(--tinta-2); font-size: 1.05rem; }
+    .js .resposta {
+      display: grid; grid-template-rows: 0fr; visibility: hidden;
+      transition: grid-template-rows var(--dur-lenta) var(--ease-saida), visibility 0s linear var(--dur-lenta);
+    }
+    .js .resposta > div { min-height: 0; overflow: hidden; }
+    .js .pergunta.aberta .resposta { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
 
-    /* Equipe */
-    .equipe-secao { background: linear-gradient(180deg, var(--fundo), var(--primaria-clara)); }
-    .equipe { display: grid; grid-template-columns: repeat(2, minmax(0, 360px)); justify-content: center; gap: 32px; perspective: 1000px; }
-    .membro {
-      text-align: center; background: var(--branco); border-radius: 30px; padding: 0 26px 34px; box-shadow: var(--sombra-forte);
-      overflow: hidden; border: 1px solid var(--borda);
-    }
-    .membro .capa { height: 90px; margin: 0 -26px; background: var(--grad-primaria); position: relative; }
-    .membro .capa::after {
-      content: ""; position: absolute; inset: 0; opacity: .18;
-      background-image: radial-gradient(#fff 1.5px, transparent 1.5px); background-size: 16px 16px;
-    }
-    .anel {
-      width: 160px; height: 160px; margin: -70px auto 18px; border-radius: 50%; padding: 4px; position: relative;
-      background: var(--primaria); box-shadow: 0 12px 24px rgba(19,58,42,.2);
-    }
-    .avatar {
-      width: 100%; height: 100%; border-radius: 50%; border: 5px solid #fff;
-      background: var(--grad-primaria); color: #fff;
-      display: grid; place-items: center; font-size: 2.4rem; font-weight: 800;
-      position: relative; overflow: hidden;
-    }
-    .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-    .membro h3 { color: var(--noite); font-size: 1.28rem; }
-    .membro .funcao {
-      display: inline-block; margin-top: 8px; background: var(--primaria-clara); color: var(--primaria-escura); font-weight: 800;
-      padding: 6px 16px; border-radius: 999px; font-size: .92rem;
-    }
+    /* 07 Equipe */
+    .equipe { display: grid; grid-template-columns: repeat(2, minmax(0, 340px)); gap: clamp(24px, 4vw, 56px); margin-left: calc(2 / 12 * 100% + 4px); }
+    .membro .foto { aspect-ratio: 4 / 5; margin-bottom: 16px; }
+    .membro h3 { font-size: 1.45rem; }
+    .membro p { color: var(--tinta-2); }
 
-    /* Contato */
-    .contato { background: var(--grad-primaria); color: #fff; overflow: hidden; }
-    .contato .grade { position: relative; display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: start; }
-    .contato .titulo-secao h2 { color: #fff; }
-    .contato .titulo-secao h2::after { background: var(--ambar); }
-    .contato .titulo-secao p { color: #e8f6de; }
-    .contato .etiqueta-secao { background: rgba(255,255,255,.15); color: #fff; }
-    .info-contato { display: grid; gap: 14px; margin-top: 10px; }
-    .info-contato p {
-      background: rgba(255,255,255,.1); border-radius: 16px; padding: 14px 18px; font-weight: 700;
-      border: 1px solid rgba(255,255,255,.2);
-    }
-    .info-contato a { color: #fff; }
-    form { background: var(--branco); color: var(--texto); border-radius: 30px; padding: 36px; box-shadow: 0 30px 60px rgba(0,0,0,.25); display: grid; gap: 18px; }
-    label { font-weight: 800; display: block; margin-bottom: 6px; }
+    /* 08 Contato */
+    .contato { background: var(--verde-2); color: var(--papel); }
+    .contato .cab { border-top-color: rgba(244, 238, 226, .5); }
+    .contato .cab .num { color: #e9a383; }
+    .contato .cab p { color: #d9dccf; }
+    .contato-grade { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
+    .contato-info p { color: #d9dccf; margin-bottom: 18px; max-width: 36ch; }
+    .contato-info a { color: var(--papel); }
+    form { background: var(--cartao); color: var(--tinta); border-radius: var(--r-g); padding: clamp(24px, 4vw, 44px); display: grid; gap: 20px; }
+    label { display: block; font-weight: 700; margin-bottom: 6px; }
     input, textarea, select {
-      width: 100%; font: inherit; padding: 14px 16px; border: 2px solid var(--borda); border-radius: 14px; background: var(--fundo);
-      transition: border-color .2s, box-shadow .2s;
+      width: 100%; font: inherit; color: var(--tinta); padding: 14px 16px; min-height: 56px;
+      border: 1px solid var(--linha-forte); border-radius: var(--r-p); background: #fff;
+      transition: border-color var(--dur-rapida) var(--ease-saida), box-shadow var(--dur-rapida) var(--ease-saida);
     }
-    input:focus, textarea:focus, select:focus { border-color: var(--primaria); outline: none; box-shadow: 0 0 0 5px var(--primaria-clara); }
-    .msg-ok { display: none; background: var(--primaria-clara); color: var(--primaria-escura); padding: 14px 18px; border-radius: 14px; font-weight: 800; }
+    input:focus, textarea:focus, select:focus { outline: none; border-color: var(--verde); box-shadow: 0 0 0 4px var(--verde-claro); }
+    textarea { resize: vertical; }
+    .campo-erro input, .campo-erro textarea { border-color: var(--alerta); animation: tremer 360ms cubic-bezier(.36, .07, .19, .97); }
+    @keyframes tremer { 20%, 60% { transform: translateX(-4px); } 40%, 80% { transform: translateX(4px); } }
+    .nota-form { font-size: .88rem; color: var(--tinta-2); }
 
     /* Rodapé */
-    footer { background: var(--noite); color: #cfe6c4; padding: 56px 0 32px; position: relative; }
-    footer::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--grad-destaque); }
-    footer .grade { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px; }
-    footer .marca { display: flex; align-items: center; gap: 18px; }
-    footer strong { color: #fff; }
-    footer a { color: var(--ambar); font-weight: 800; }
-    footer .aviso { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); font-size: 0.9rem; }
+    footer { padding: 56px 0 40px; font-size: .92rem; color: var(--tinta-2); }
+    .rodape-grade { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start; border-top: 1px solid var(--tinta); padding-top: 24px; }
+    footer .marca { font-size: 1.2rem; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+    footer nav a { color: var(--tinta); font-weight: 700; }
+    .aviso { margin-top: 28px; max-width: 80ch; }
 
+    /* Voltar ao topo + aviso (toast) */
     .voltar-topo {
-      position: fixed; right: 18px; bottom: 18px; width: 56px; height: 56px; border-radius: 12px;
-      background: var(--primaria); color: #fff; border: none; font-size: 1.5rem; font-weight: 800; cursor: pointer;
-      box-shadow: var(--sombra); display: none; z-index: 90; transition: background-color .2s;
+      position: fixed; right: 20px; bottom: 20px; z-index: 90; width: 56px; height: 56px; display: grid; place-items: center;
+      background: var(--tinta); color: var(--papel); border: 0; border-radius: 50%; cursor: pointer;
+      opacity: 0; transform: translateY(12px); visibility: hidden;
+      transition: opacity var(--dur-media) var(--ease-saida), transform var(--dur-media) var(--ease-saida), visibility 0s linear var(--dur-media), background-color var(--dur-rapida);
     }
-    .voltar-topo:hover { background: var(--primaria-escura); }
+    .voltar-topo.mostrar { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+    .voltar-topo:hover { background: var(--verde); }
 
-    /* Animação ao rolar */
-    .js .revelar { opacity: 0; transform: translateY(40px); transition: opacity .7s ease, transform .7s ease; }
-    .js .revelar.visivel { opacity: 1; transform: none; }
-    .js .revelar.visivel.tilt { transition: transform .25s ease, box-shadow .25s ease, opacity .7s ease; }
+    .toast {
+      position: fixed; left: 50%; bottom: 28px; z-index: 200; max-width: calc(100% - 32px);
+      background: var(--tinta); color: var(--papel); padding: 16px 22px; border-radius: var(--r-g); font-weight: 700;
+      display: flex; gap: 12px; align-items: center;
+      opacity: 0; visibility: hidden; filter: blur(6px); transform: translate(-50%, 16px) scale(.96);
+      transition: opacity var(--dur-media) var(--ease-saida), transform var(--dur-lenta) var(--ease-saida), filter var(--dur-media) var(--ease-saida), visibility 0s linear var(--dur-lenta);
+    }
+    .toast.mostrar { opacity: 1; visibility: visible; filter: none; transform: translate(-50%, 0) scale(1); transition-delay: 0s; }
+    .toast .ic { color: #b8d4a3; }
+    .toast.erro .ic { color: #f0a08f; }
+
+    /* =========================================================
+       Revelações (uma vez por bloco, só com JS)
+       ========================================================= */
+    .js [data-revelar] {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity var(--dur-lenta) var(--ease-saida), transform var(--dur-revelar) var(--ease-saida);
+      transition-delay: calc(var(--atraso, 0) * 90ms);
+    }
+    .js [data-revelar].visivel { opacity: 1; transform: none; }
+
+    .js .foto[data-foto] { clip-path: inset(0 0 100% 0); transition: clip-path var(--dur-revelar) var(--ease-meio); transition-delay: calc(var(--atraso, 0) * 120ms); }
+    .js .foto[data-foto] img { transform: scale(1.12); transition: transform 1.4s var(--ease-saida); transition-delay: calc(var(--atraso, 0) * 120ms); }
+    .js .foto[data-foto].visivel { clip-path: inset(0); }
+    .js .foto[data-foto].visivel img { transform: none; }
+    .js .galeria figure:hover .foto.visivel img { transform: scale(1.04); transition-delay: 0s; }
+
+    .js .h1-linha > span { transform: translateY(105%); }
+    .js .hero-pronto .h1-linha > span { transform: none; transition: transform var(--dur-revelar) var(--ease-saida); transition-delay: calc(var(--i) * 110ms); }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .js .revelar { opacity: 1; transform: none; }
-      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .js [data-revelar], .js .h1-linha > span, .js .foto[data-foto], .js .foto[data-foto] img { opacity: 1; transform: none; clip-path: none; }
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
     }
 
-    /* ---------- Responsivo ---------- */
-    @media (max-width: 960px) {
-      .hero .grade, .contato .grade, .alerta-caixa, .com-foto { grid-template-columns: 1fr; }
-      .cards, .pilares, .telefones { grid-template-columns: repeat(2, 1fr); }
-      .galeria { grid-template-columns: 1fr 1fr; }
-      .foto-moldura img { max-height: 380px; }
-      .pilha-3d { height: 440px; max-width: 560px; }
-      .hero { padding-bottom: 120px; }
-    }
-    @media (max-width: 800px) {
-      .menu-toggle {
-        display: inline-grid; place-items: center; min-width: 48px; min-height: 48px;
-        background: var(--primaria); color: #fff; border: none; border-radius: 10px; font-size: 1.4rem; cursor: pointer;
+    /* =========================================================
+       Responsivo
+       ========================================================= */
+    @media (max-width: 1080px) {
+      .menu-toggle { display: inline-grid; }
+      .menu {
+        position: absolute; left: 0; right: 0; top: 100%; margin: 0;
+        background: var(--papel); border-bottom: 1px solid var(--linha);
+        opacity: 0; transform: translateY(-8px); visibility: hidden;
+        transition: opacity var(--dur-media) var(--ease-saida), transform var(--dur-media) var(--ease-saida), visibility 0s linear var(--dur-media);
       }
-      nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--fundo); box-shadow: 0 10px 20px rgba(0,0,0,.1); display: none; }
-      nav.aberto { display: block; }
-      nav ul { flex-direction: column; gap: 4px; padding: 10px 16px 16px; }
-      nav a { display: block; padding: 12px 16px; }
+      .menu.aberto { opacity: 1; transform: none; visibility: visible; transition-delay: 0s; }
+      .menu ul { flex-direction: column; width: min(1200px, 100% - 48px); margin: 0 auto; padding: 8px 0 20px; }
+      .menu a { font-size: 1.05rem; padding: 14px 0; border-bottom: 1px solid var(--linha); }
+      .menu a::after { left: 0; right: auto; width: 40px; bottom: 10px; }
+      .ferramentas { margin-left: auto; }
     }
-    @media (max-width: 620px) {
-      section { padding: 64px 0; }
-      .cards, .pilares, .direitos, .equipe, .galeria, .telefones { grid-template-columns: 1fr; }
-      .logo .nome-site { display: none; }
-      .alerta-caixa, form { padding: 26px; }
-      /* No celular os cartões ficam empilhados, sem perspectiva */
-      .pilha-3d { height: auto; perspective: none; }
-      .pilha { position: static; transform: none !important; display: grid; gap: 14px; }
-      .camada-z, .camada-z.c1, .camada-z.c2, .camada-z.c3 { position: static; transform: none; }
-      .cartao-dica { width: 100%; padding: 16px 18px; }
-      .brilho-sol { display: none; }
-      .faixa span { font-size: 1rem; }
-      .foto-moldura .camada, .foto-moldura.inverter .camada { transform: none; }
+    @media (max-width: 900px) {
+      .hero-grade, .golpes-grade, .alerta-caixa, .contato-grade, .painel { grid-template-columns: 1fr; }
+      .filme-bloco { max-width: 620px; }
+      .sumario { grid-template-columns: repeat(2, 1fr); }
+      .sumario li:not(:nth-child(4n+1)) { border-left: 0; }
+      .sumario li:nth-child(even) { border-left: 1px solid var(--linha); }
+      .cab { grid-template-columns: 1fr; gap: 4px; }
+      .sobre-texto, .definicoes, .direitos, .faq, .equipe { margin-left: 0; }
+      .definicoes { grid-template-columns: 1fr; gap: 20px; }
+      .direitos { grid-template-columns: 1fr; }
+      .galeria { grid-template-columns: 1fr 1fr; }
+      .galeria figure:nth-child(1) { grid-column: 1 / -1; }
+      .galeria figure:nth-child(1) .foto { aspect-ratio: 3 / 2; }
+      .galeria figure:nth-child(2), .galeria figure:nth-child(3) { margin-top: 0; }
+      .painel { gap: 16px; }
+    }
+    @media (max-width: 600px) {
+      :root { --topo-altura: 112px; }
+      .container { width: calc(100% - 32px); }
+      .faixa-emerg .opcional { display: none; }
+      .cabecalho .container { min-height: 72px; gap: 12px; }
+      .marca { font-size: 1.2rem; }
+      .marca svg { width: 26px; height: 26px; }
+      .menu-toggle .rotulo { display: none; }
+      .menu-toggle { padding: 0; }
+      .ferramentas { gap: 6px; }
+      .acoes .btn { width: 100%; justify-content: center; }
+      .filme { aspect-ratio: 1 / 1; }
+      .filme-status { font-size: .82rem; }
+      .sumario a { padding: 16px 10px; gap: 10px; font-size: .95rem; }
+      .galeria { grid-template-columns: 1fr; }
+      .galeria .foto, .galeria figure:nth-child(1) .foto { aspect-ratio: 4 / 3; }
+      .equipe { grid-template-columns: 1fr 1fr; gap: 16px; }
+      .membro h3 { font-size: 1.15rem; }
+      .tel { grid-template-columns: auto 1fr; gap: 8px 16px; }
+      .tel .ligar { display: none; }
+      .js .abas-lista { border-radius: var(--r-g); }
+    }
+
+    /* Impressão do cartão de telefones */
+    @media print {
+      .topo-fixo, .voltar-topo, .toast { display: none !important; }
+      .js [data-revelar], .js .foto[data-foto], .js .foto[data-foto] img { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+      html.imprimir-cartao body > *:not(main) { display: none !important; }
+      html.imprimir-cartao main > *:not(#telefones) { display: none !important; }
+      html.imprimir-cartao #telefones { padding: 0; }
+      html.imprimir-cartao #telefones .cab, html.imprimir-cartao .nao-imprimir { display: none !important; }
+      html.imprimir-cartao .cartao-geladeira { max-width: none; }
     }
   </style>
 </head>
 <body>
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Desenho da planta (reutilizado no logo, na reserva do 3D e no rodapé) -->
+  <!-- Ícones (traço único, reutilizados) -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <linearGradient id="g-folha" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#7fe0b5"/><stop offset="1" stop-color="#14876a"/>
-      </linearGradient>
-      <linearGradient id="g-folha2" x1="1" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#9becc6"/><stop offset="1" stop-color="#1b9a78"/>
-      </linearGradient>
-      <linearGradient id="g-vaso" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#d9811f"/><stop offset=".45" stop-color="#f7b955"/><stop offset="1" stop-color="#c46d12"/>
-      </linearGradient>
-      <linearGradient id="g-borda" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ffc977"/><stop offset="1" stop-color="#d9811f"/>
-      </linearGradient>
-      <symbol id="planta" viewBox="0 0 64 64">
-        <path d="M32 40 C32 32 32 24 32 14" stroke="#14876a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-        <g class="folha f-esq" style="transform-origin:32px 32px">
-          <path d="M32 32 C23 33 14 27 13 17 C23 16 31 22 32 32Z" fill="url(#g-folha)"/>
-          <path d="M31 31 C26 27 21 23 16 19" stroke="#c9f5e1" stroke-width="1" fill="none" opacity=".8"/>
-        </g>
-        <g class="folha f-dir" style="transform-origin:32px 26px">
-          <path d="M32 26 C41 27 50 20 51 10 C41 9 33 16 32 26Z" fill="url(#g-folha2)"/>
-          <path d="M33 25 C38 21 43 16 48 12" stroke="#d9f8ea" stroke-width="1" fill="none" opacity=".8"/>
-        </g>
-        <g class="folha f-topo" style="transform-origin:32px 17px">
-          <path d="M32 17 C27 12 27 5 32 1 C37 5 37 12 32 17Z" fill="url(#g-folha)"/>
-          <path d="M32 15 L32 4" stroke="#c9f5e1" stroke-width="1" opacity=".8"/>
-        </g>
-        <path d="M18 43 H46 L42.5 59 Q42 61 40 61 H24 Q22 61 21.5 59 Z" fill="url(#g-vaso)"/>
-        <rect x="15.5" y="37" width="33" height="7.5" rx="3.5" fill="url(#g-borda)"/>
-        <rect x="18" y="38.3" width="12" height="2" rx="1" fill="#fff" opacity=".55"/>
-        <path d="M25 47 Q24 53 25.5 58" stroke="#fff" stroke-width="1.6" fill="none" opacity=".35" stroke-linecap="round"/>
-      </symbol>
+      <symbol id="i-folha" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29V14"/><path d="M16 19c-6 0-10-4-10-10 6 0 10 4 10 10z"/><path d="M16 14c0-6 4-10 10-10 0 6-4 10-10 10z"/></g></symbol>
+      <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cima" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-imprimir" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><path d="M6 14h12v7H6z"/></g></symbol>
+      <symbol id="i-atencao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></g></symbol>
+      <symbol id="i-pausa" viewBox="0 0 24 24"><g fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></g></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.2-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5z" fill="currentColor"/></symbol>
+      <symbol id="i-ant" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-prox" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
 
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-  <div class="progresso" id="progresso" aria-hidden="true"></div>
 
-  <header>
-    <div class="container topo">
-      <a href="#inicio" class="logo" aria-label="Viver Bem - página inicial">
-        <span class="logo-3d" aria-hidden="true">
-          <span class="logo-cubo"><svg><use href="#planta"/></svg></span>
-          <span class="faisca s1"></span><span class="faisca s2"></span><span class="faisca s3"></span>
-        </span>
-        <span class="nome-site">Viver <b>Bem</b></span>
-      </a>
-
-      <nav id="menu" aria-label="Menu principal">
-        <ul>
-          <li><a href="#sobre">O projeto</a></li>
-          <li><a href="#cuidados">Cuidados</a></li>
-          <li><a href="#telefones">Telefones úteis</a></li>
-          <li><a href="#direitos">Direitos</a></li>
-          <li><a href="#contato">Contato</a></li>
-        </ul>
-      </nav>
-
-      <div class="ferramentas">
-        <button class="btn-fonte" id="diminuir" aria-label="Diminuir tamanho da letra">A−</button>
-        <button class="btn-fonte" id="aumentar" aria-label="Aumentar tamanho da letra">A+</button>
-        <button class="menu-toggle" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">☰</button>
+  <div class="topo-fixo" id="topoFixo">
+    <div class="faixa-emerg">
+      <div class="container">
+        <strong>Emergência:</strong>
+        <a href="tel:192"><b>192</b> <span>SAMU</span></a>
+        <a href="tel:193"><b>193</b> <span>Bombeiros</span></a>
+        <a href="tel:190" class="opcional"><b>190</b> <span>Polícia</span></a>
       </div>
     </div>
-  </header>
+
+    <header class="cabecalho">
+      <div class="container">
+        <a href="#inicio" class="marca" aria-label="Viver Bem, página inicial">
+          <svg aria-hidden="true"><use href="#i-folha"/></svg>
+          <span>Viver <em>Bem</em></span>
+        </a>
+
+        <nav class="menu" id="menu" aria-label="Menu principal">
+          <ul>
+            <li><a href="#sobre">O projeto</a></li>
+            <li><a href="#cuidados">Cuidados</a></li>
+            <li><a href="#golpes">Golpes</a></li>
+            <li><a href="#telefones">Telefones</a></li>
+            <li><a href="#direitos">Direitos</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </nav>
+
+        <div class="ferramentas">
+          <button class="btn-fonte" id="diminuir" aria-label="Diminuir tamanho da letra">A−<span class="dica" aria-hidden="true">Letra menor</span></button>
+          <button class="btn-fonte" id="aumentar" aria-label="Aumentar tamanho da letra">A+<span class="dica" aria-hidden="true">Letra maior</span></button>
+          <button class="menu-toggle" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span class="barras" aria-hidden="true"></span><span class="rotulo" aria-hidden="true">Menu</span></button>
+        </div>
+      </div>
+    </header>
+  </div>
 
   <main id="conteudo">
     <!-- HERO -->
     <section class="hero" id="inicio">
-      <span class="grade-pontos" aria-hidden="true"></span>
-      <div class="folhas" id="folhas" aria-hidden="true"></div>
-
-      <div class="container grade">
-        <div>
-          <span class="selo">Projeto Extensionista</span>
-          <h1>Cuidar de quem <span class="destaque">cuidou<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 Q50 2 100 8 T198 6" stroke="#ffb81c" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span> da gente.</h1>
-          <p>Informação simples e confiável sobre saúde e bem-estar na terceira idade, para idosos, familiares e cuidadores.</p>
-          <div class="acoes">
-            <a href="#cuidados" class="btn btn-destaque">Ver dicas de cuidado</a>
-            <a href="#telefones" class="btn btn-contorno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Telefones de emergência</a>
-          </div>
-        </div>
-
-        <div class="pilha-3d" id="pilha3d" aria-label="Dicas rápidas">
-          <div class="pilha" id="pilha">
-            <span class="brilho-sol" aria-hidden="true"></span>
-            <div class="camada-z c1">
-              <div class="cartao-dica">
-                <span class="ic" aria-hidden="true">💧</span>
-                <div><small>Dica do dia</small><strong>Beba água</strong><span class="txt">Mesmo sem sede, ao longo do dia.</span></div>
-              </div>
-            </div>
-            <div class="camada-z c2">
-              <div class="cartao-dica">
-                <span class="ic" aria-hidden="true">🚶</span>
-                <div><small>Movimento</small><strong>Caminhe com calma</strong><span class="txt">Passeios leves fazem bem ao corpo e à mente.</span></div>
-              </div>
-            </div>
-            <div class="camada-z c3">
-              <div class="cartao-dica">
-                <span class="ic" aria-hidden="true">🚑</span>
-                <div><small>Emergência</small><strong>Ligue 192</strong><span class="txt">SAMU, gratuito e 24 horas.</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <svg class="onda" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="#f6fbf1" d="M0,60 C240,110 480,0 720,36 C960,72 1200,110 1440,46 L1440,100 L0,100 Z"></path>
-      </svg>
-    </section>
-
-    <div class="faixa" aria-hidden="true">
-      <div class="faixa-trilho">
-        <span>Saúde</span><span>Afeto</span><span>Respeito</span><span>Autonomia</span><span>Dignidade</span><span>Alegria</span>
-        <span>Saúde</span><span>Afeto</span><span>Respeito</span><span>Autonomia</span><span>Dignidade</span><span>Alegria</span>
-      </div>
-    </div>
-
-    <div class="container pilares" aria-label="Pilares do projeto">
-      <div class="pilar tilt revelar">
-        <span class="emoji profundo" aria-hidden="true">❤️</span>
-        <strong>Saúde em dia</strong><small>Prevenção, consultas e uso correto de remédios.</small>
-      </div>
-      <div class="pilar tilt revelar">
-        <span class="emoji profundo" aria-hidden="true">🏠</span>
-        <strong>Casa segura</strong><small>Pequenas mudanças que evitam quedas.</small>
-      </div>
-      <div class="pilar tilt revelar">
-        <span class="emoji profundo" aria-hidden="true">🤝</span>
-        <strong>Convivência</strong><small>Companhia, afeto e mente ativa.</small>
-      </div>
-      <div class="pilar tilt revelar">
-        <span class="emoji profundo" aria-hidden="true">⚖️</span>
-        <strong>Direitos garantidos</strong><small>Conheça o Estatuto da Pessoa Idosa.</small>
-      </div>
-    </div>
-
-    <!-- SOBRE -->
-    <section class="sobre" id="sobre">
-      <div class="container com-foto">
-        <div class="foto-moldura revelar">
-          <div class="camada">
-            <img src="imagens/cuidadora.webp" alt="Cuidadora de uniforme azul toma chá e conversa sorrindo com um casal de idosos em um jardim" loading="lazy">
-          </div>
-        </div>
-        <div class="revelar">
-          <div class="titulo-secao esquerda">
-            <span class="etiqueta-secao">Quem somos</span>
-            <h2>Sobre o projeto</h2>
-            <p>O <strong>Viver Bem</strong> é um projeto de extensão que leva à comunidade orientações práticas sobre o cuidado com a pessoa idosa.</p>
-          </div>
-          <div class="grade">
-            <div class="bloco">
-              <span class="ic" aria-hidden="true">🎯</span>
-              <div><h3>Objetivo</h3><p>Promover qualidade de vida, autonomia e dignidade para pessoas da terceira idade por meio da informação.</p></div>
-            </div>
-            <div class="bloco">
-              <span class="ic" aria-hidden="true">👥</span>
-              <div><h3>Para quem</h3><p>Idosos, familiares, cuidadores formais e informais e toda a comunidade.</p></div>
-            </div>
-            <div class="bloco">
-              <span class="ic" aria-hidden="true">📚</span>
-              <div><h3>Como</h3><p>Conteúdo acessível, rodas de conversa, orientações e encaminhamento para a rede de saúde pública.</p></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CUIDADOS -->
-    <section class="alt" id="cuidados">
       <div class="container">
-        <div class="titulo-secao revelar">
-          <span class="etiqueta-secao">Dia a dia</span>
-          <h2>Cuidados que fazem diferença</h2>
-          <p>Pequenos hábitos fazem grande diferença na saúde e na independência da pessoa idosa.</p>
+        <div class="hero-grade" id="heroGrade">
+          <div>
+            <h1>
+              <span class="h1-linha"><span style="--i:0">Cuidar de quem</span></span>
+              <span class="h1-linha"><span style="--i:1">cuidou</span></span>
+              <span class="h1-linha"><span style="--i:2"><em>da gente.</em></span></span>
+            </h1>
+            <p class="lead" data-revelar style="--atraso:3">Informação simples e confiável sobre saúde e bem-estar, para idosos, familiares e cuidadores.</p>
+            <div class="acoes" data-revelar style="--atraso:4">
+              <a href="#cuidados" class="btn btn-verde">Ver os cuidados <svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+              <a href="#telefones" class="btn btn-linha"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg> Telefones úteis</a>
+            </div>
+          </div>
+
+          <figure class="filme-bloco" data-revelar style="--atraso:2">
+            <div class="filme" id="filme" role="region" aria-roledescription="vídeo" aria-label="Vídeo com lembretes do dia a dia">
+              <div class="filme-barras"><button type="button" aria-label="Cena 1: Companhia" class="ativa" aria-current="true"><span></span></button><button type="button" aria-label="Cena 2: Movimento"><span></span></button><button type="button" aria-label="Cena 3: Golpes"><span></span></button><button type="button" aria-label="Cena 4: Mente ativa"><span></span></button><button type="button" aria-label="Cena 5: Emergência"><span></span></button></div>
+              <div class="cena ativa" data-tema="Companhia" style="--kb:kb-entra; --origem:30% 50%">
+                <img src="imagens/cuidadora.webp" alt="Cuidadora de uniforme azul toma chá e conversa sorrindo com um casal de idosos em um jardim" width="500" height="264" fetchpriority="high">
+                <div class="legenda"><small>Companhia</small><p><span class="ln" style="--l:0"><span>Conversa e companhia</span></span><span class="ln" style="--l:1"><span>também são cuidado.</span></span></p></div>
+              </div>
+              <div class="cena" data-tema="Movimento" style="--kb:kb-sai; --origem:50% 40%" aria-hidden="true">
+                <img src="imagens/caminhada.webp" alt="Casal de idosos de mochila caminhando de mãos dadas pela rua" width="500" height="375">
+                <div class="legenda"><small>Movimento</small><p><span class="ln" style="--l:0"><span>Caminhadas leves fazem bem</span></span><span class="ln" style="--l:1"><span>ao corpo e à mente.</span></span></p></div>
+              </div>
+              <div class="cena" data-tema="Golpes" style="--kb:kb-entra; --origem:45% 45%" aria-hidden="true">
+                <img src="imagens/celular.webp" alt="Casal de idosos sorridente olhando um celular, a senhora segura um cartão" width="500" height="333">
+                <div class="legenda"><small>Golpes</small><p><span class="ln" style="--l:0"><span>Banco nenhum pede senha</span></span><span class="ln" style="--l:1"><span>ou código por telefone.</span></span></p></div>
+              </div>
+              <div class="cena" data-tema="Mente ativa" style="--kb:kb-sai; --origem:50% 50%" aria-hidden="true">
+                <img src="imagens/amigos.webp" alt="Quatro amigos idosos com óculos coloridos de festa tirando selfie no parque" width="500" height="276">
+                <div class="legenda"><small>Mente ativa</small><p><span class="ln" style="--l:0"><span>Amigos e boas risadas</span></span><span class="ln" style="--l:1"><span>mantêm a mente ativa.</span></span></p></div>
+              </div>
+              <div class="cena" data-tema="Emergência" style="--kb:kb-entra; --origem:45% 55%" aria-hidden="true">
+                <img src="imagens/abraco.webp" alt="Mãos de uma pessoa abraçando por trás um senhor idoso de barba branca, que segura as mãos dela" width="500" height="333">
+                <div class="legenda"><small>Emergência</small><p><span class="ln" style="--l:0"><span>Em emergência, ligue 192.</span></span><span class="ln" style="--l:1"><span>SAMU: grátis, 24 horas.</span></span></p></div>
+              </div>
+            </div>
+            <figcaption class="filme-controles">
+              <button type="button" id="filmeAnt" aria-label="Cena anterior"><svg class="ic" aria-hidden="true"><use href="#i-ant"/></svg></button>
+              <button type="button" id="filmePlay" aria-label="Pausar o vídeo"><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg><span id="filmePlayTexto" aria-hidden="true">Pausar</span></button>
+              <button type="button" id="filmeProx" aria-label="Próxima cena"><svg class="ic" aria-hidden="true"><use href="#i-prox"/></svg></button>
+              <span class="filme-status" id="filmeStatus">Cena 1 de 5 · Companhia</span>
+            </figcaption>
+          </figure>
         </div>
-        <div class="cards">
-          <article class="card tilt revelar">
-            <div class="emoji profundo" aria-hidden="true">🥗</div>
-            <h3>Alimentação</h3>
-            <ul>
+
+        <ol class="sumario" aria-label="Neste site" data-revelar style="--atraso:5">
+          <li><a href="#sobre"><span class="n">01</span>O projeto<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+          <li><a href="#cuidados"><span class="n">02</span>Cuidados<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+          <li><a href="#golpes"><span class="n">03</span>Golpes<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+          <li><a href="#telefones"><span class="n">04</span>Telefones<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+          <li><a href="#direitos"><span class="n">05</span>Direitos<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+          <li><a href="#duvidas"><span class="n">06</span>Dúvidas<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+          <li><a href="#equipe"><span class="n">07</span>Quem faz<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+          <li><a href="#contato"><span class="n">08</span>Contato<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 01 SOBRE -->
+    <section id="sobre" aria-labelledby="t-sobre">
+      <div class="container">
+        <header class="cab" data-revelar>
+          <span class="num">01</span>
+          <div><h2 id="t-sobre">Sobre o projeto</h2></div>
+        </header>
+        <p class="sobre-texto" data-revelar>O <strong>Viver Bem</strong> é um projeto de extensão que leva à comunidade orientações práticas sobre o cuidado com a pessoa idosa.</p>
+        <dl class="definicoes">
+          <div data-revelar style="--atraso:0"><dt>Objetivo</dt><dd>Promover qualidade de vida, autonomia e dignidade para pessoas da terceira idade por meio da informação.</dd></div>
+          <div data-revelar style="--atraso:1"><dt>Para quem</dt><dd>Idosos, familiares, cuidadores formais e informais e toda a comunidade.</dd></div>
+          <div data-revelar style="--atraso:2"><dt>Como</dt><dd>Conteúdo acessível, rodas de conversa, orientações e encaminhamento para a rede de saúde pública.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 02 CUIDADOS -->
+    <section class="cuidados" id="cuidados" aria-labelledby="t-cuidados">
+      <div class="container">
+        <header class="cab" data-revelar>
+          <span class="num">02</span>
+          <div>
+            <h2 id="t-cuidados">Cuidados que fazem diferença</h2>
+            <p>Pequenos hábitos fazem grande diferença na saúde e na independência da pessoa idosa. Escolha um tema.</p>
+          </div>
+        </header>
+
+        <div class="abas" id="abas" data-revelar>
+          <div class="abas-lista" role="tablist" aria-label="Temas de cuidado">
+            <span class="abas-indicador" aria-hidden="true"></span>
+            <button class="aba" role="tab" id="aba-1" aria-controls="painel-1" aria-selected="true">Alimentação</button>
+            <button class="aba" role="tab" id="aba-2" aria-controls="painel-2" aria-selected="false" tabindex="-1">Hidratação</button>
+            <button class="aba" role="tab" id="aba-3" aria-controls="painel-3" aria-selected="false" tabindex="-1">Atividade física</button>
+            <button class="aba" role="tab" id="aba-4" aria-controls="painel-4" aria-selected="false" tabindex="-1">Medicamentos</button>
+            <button class="aba" role="tab" id="aba-5" aria-controls="painel-5" aria-selected="false" tabindex="-1">Quedas</button>
+            <button class="aba" role="tab" id="aba-6" aria-controls="painel-6" aria-selected="false" tabindex="-1">Mente e emoções</button>
+          </div>
+
+          <div class="painel" role="tabpanel" id="painel-1" aria-labelledby="aba-1" tabindex="0">
+            <h3><span class="tema">Tema 1 de 6</span>Alimentação</h3>
+            <ol>
               <li>Prefira frutas, verduras, legumes e grãos.</li>
               <li>Reduza sal, açúcar e frituras.</li>
               <li>Faça refeições em horários regulares.</li>
-            </ul>
-          </article>
-          <article class="card tilt revelar">
-            <div class="emoji profundo" aria-hidden="true">💧</div>
-            <h3>Hidratação</h3>
-            <ul>
+            </ol>
+          </div>
+          <div class="painel" role="tabpanel" id="painel-2" aria-labelledby="aba-2" tabindex="0">
+            <h3><span class="tema">Tema 2 de 6</span>Hidratação</h3>
+            <ol>
               <li>Beba água mesmo sem sentir sede.</li>
               <li>Deixe uma garrafa sempre à vista.</li>
               <li>Atenção redobrada em dias quentes.</li>
-            </ul>
-          </article>
-          <article class="card tilt revelar">
-            <div class="emoji profundo" aria-hidden="true">🚶</div>
-            <h3>Atividade física</h3>
-            <ul>
+            </ol>
+          </div>
+          <div class="painel" role="tabpanel" id="painel-3" aria-labelledby="aba-3" tabindex="0">
+            <h3><span class="tema">Tema 3 de 6</span>Atividade física</h3>
+            <ol>
               <li>Caminhadas leves e alongamentos.</li>
               <li>Exercícios de equilíbrio e força.</li>
               <li>Sempre com orientação profissional.</li>
-            </ul>
-          </article>
-          <article class="card tilt revelar">
-            <div class="emoji profundo" aria-hidden="true">💊</div>
-            <h3>Medicamentos</h3>
-            <ul>
+            </ol>
+          </div>
+          <div class="painel" role="tabpanel" id="painel-4" aria-labelledby="aba-4" tabindex="0">
+            <h3><span class="tema">Tema 4 de 6</span>Medicamentos</h3>
+            <ol>
               <li>Siga a receita, nos horários certos.</li>
-              <li>Use porta-comprimidos ou tabela.</li>
+              <li>Use porta-comprimidos ou uma tabela de horários.</li>
               <li>Não se automedique.</li>
-            </ul>
-          </article>
-          <article class="card tilt revelar">
-            <div class="emoji profundo" aria-hidden="true">🛁</div>
-            <h3>Prevenção de quedas</h3>
-            <ul>
+            </ol>
+          </div>
+          <div class="painel" role="tabpanel" id="painel-5" aria-labelledby="aba-5" tabindex="0">
+            <h3><span class="tema">Tema 5 de 6</span>Prevenção de quedas</h3>
+            <ol>
               <li>Tapetes antiderrapantes e barras no banheiro.</li>
               <li>Boa iluminação, inclusive à noite.</li>
               <li>Chinelos e sapatos firmes nos pés.</li>
-            </ul>
-          </article>
-          <article class="card tilt revelar">
-            <div class="emoji profundo" aria-hidden="true">🧠</div>
-            <h3>Mente e emoções</h3>
-            <ul>
+            </ol>
+          </div>
+          <div class="painel" role="tabpanel" id="painel-6" aria-labelledby="aba-6" tabindex="0">
+            <h3><span class="tema">Tema 6 de 6</span>Mente e emoções</h3>
+            <ol>
               <li>Leitura, jogos e atividades manuais.</li>
               <li>Conversar com amigos e família.</li>
-              <li>Tristeza persistente merece atenção.</li>
-            </ul>
-          </article>
+              <li>Tristeza que não passa merece atenção e conversa com um profissional.</li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- GOLPES -->
-    <section class="escura golpes" aria-labelledby="titulo-golpes">
-      <div class="container com-foto">
-        <div class="revelar">
-          <div class="titulo-secao esquerda">
-            <span class="etiqueta-secao">Fique atento</span>
-            <h2 id="titulo-golpes">Proteja-se de golpes</h2>
-            <p>Celular e cartão facilitam a vida, mas os golpistas também miram a terceira idade.</p>
+    <!-- 03 GOLPES -->
+    <section class="golpes" id="golpes" aria-labelledby="t-golpes">
+      <div class="container">
+        <header class="cab" data-revelar>
+          <span class="num">03</span>
+          <div>
+            <h2 id="t-golpes">Proteja-se de golpes</h2>
+            <p>Celular e cartão facilitam a vida, mas os golpistas também miram a terceira idade. Quatro regras para guardar:</p>
           </div>
-          <ul>
-            <li>Banco nenhum pede senha, código ou cartão por telefone ou mensagem.</li>
-            <li>Desconfie de pedidos de dinheiro "urgentes", mesmo vindos de parentes. Ligue para a pessoa antes.</li>
-            <li>Não clique em links de prêmios, cobranças ou promoções que chegam por SMS e WhatsApp.</li>
-            <li>Na dúvida, peça ajuda a alguém de confiança antes de fazer um Pix ou uma compra.</li>
-          </ul>
-        </div>
-        <div class="foto-moldura inverter revelar">
-          <div class="camada">
-            <img src="imagens/celular.webp" alt="Casal de idosos sorridente olhando um celular, a senhora segura um cartão" loading="lazy">
-          </div>
+        </header>
+        <div class="golpes-grade">
+          <ol class="regras">
+            <li data-revelar style="--atraso:0">Banco nenhum pede senha, código ou cartão por telefone ou mensagem.</li>
+            <li data-revelar style="--atraso:1">Desconfie de pedidos de dinheiro "urgentes", mesmo vindos de parentes. Ligue para a pessoa antes.</li>
+            <li data-revelar style="--atraso:2">Não clique em links de prêmios, cobranças ou promoções que chegam por SMS e WhatsApp.</li>
+            <li data-revelar style="--atraso:3">Na dúvida, peça ajuda a alguém de confiança antes de fazer um Pix ou uma compra.</li>
+          </ol>
+          <figure>
+            <div class="foto" data-foto style="aspect-ratio:4/3">
+              <img src="imagens/celular.webp" alt="Casal de idosos sorridente olhando um celular, a senhora segura um cartão" width="500" height="333" loading="lazy">
+            </div>
+            <figcaption data-revelar><b>Fig. 2</b>Antes de qualquer Pix, uma ligação para conferir.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
     <!-- SINAIS DE ALERTA -->
-    <section aria-labelledby="titulo-alerta">
+    <section class="alerta" aria-labelledby="t-alerta">
       <div class="container">
-        <div class="alerta-caixa revelar">
+        <div class="alerta-caixa" data-revelar>
           <div>
-            <h2 id="titulo-alerta">⚠️ Sinais de alerta: procure ajuda</h2>
+            <h2 id="t-alerta">Sinais de alerta: procure ajuda já</h2>
             <p>Se a pessoa idosa apresentar algum destes sinais, procure atendimento médico imediatamente.</p>
-            <a class="ligar" href="tel:192"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Ligar 192 (SAMU)</a>
+            <a class="btn btn-alerta" href="tel:192"><svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg> Ligar 192 (SAMU)</a>
           </div>
           <ul>
             <li>Boca torta, fala enrolada ou fraqueza de um lado do corpo</li>
@@ -846,305 +847,416 @@
       </div>
     </section>
 
-    <!-- TELEFONES -->
-    <section class="alt" id="telefones">
+    <!-- 04 TELEFONES -->
+    <section id="telefones" aria-labelledby="t-telefones">
       <div class="container">
-        <div class="titulo-secao revelar">
-          <span class="etiqueta-secao">Ligação gratuita</span>
-          <h2>Telefones úteis</h2>
-          <p>De qualquer telefone, sem custo. Toque no número para ligar pelo celular.</p>
-        </div>
-        <div class="telefones">
-          <a class="telefone urgente tilt revelar" href="tel:192">
-            <span class="numero profundo">192</span>
-            <span class="nome">SAMU</span>
-            <small>Urgência médica</small>
-            <span class="toque">Toque para ligar</span>
-          </a>
-          <a class="telefone tilt revelar" href="tel:193">
-            <span class="numero profundo">193</span>
-            <span class="nome">Bombeiros</span>
-            <small>Resgate e acidentes</small>
-            <span class="toque">Toque para ligar</span>
-          </a>
-          <a class="telefone tilt revelar" href="tel:100">
-            <span class="numero profundo">100</span>
-            <span class="nome">Disque Direitos Humanos</span>
-            <small>Denúncia de violência contra idosos</small>
-            <span class="toque">Toque para ligar</span>
-          </a>
-          <a class="telefone tilt revelar" href="tel:188">
-            <span class="numero profundo">188</span>
-            <span class="nome">CVV</span>
-            <small>Apoio emocional, 24 horas</small>
-            <span class="toque">Toque para ligar</span>
-          </a>
+        <header class="cab" data-revelar>
+          <span class="num">04</span>
+          <div>
+            <h2 id="t-telefones">Telefones úteis</h2>
+            <p>De qualquer telefone, sem custo. No celular, toque no número para ligar. Se preferir, imprima o cartão e prenda na geladeira.</p>
+          </div>
+        </header>
+
+        <div class="cartao-geladeira" data-revelar>
+          <span class="recorte nao-imprimir" aria-hidden="true">✂ recorte aqui</span>
+          <h3>Telefones de emergência</h3>
+          <p>Ligação gratuita, 24 horas.</p>
+          <ul class="tel-lista">
+            <li><a class="tel urgente" href="tel:192"><span class="numero">192</span><span><span class="nome">SAMU</span><small>Urgência médica</small></span><span class="ligar">Ligar <svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg></span></a></li>
+            <li><a class="tel" href="tel:193"><span class="numero">193</span><span><span class="nome">Bombeiros</span><small>Resgate e acidentes</small></span><span class="ligar">Ligar <svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg></span></a></li>
+            <li><a class="tel" href="tel:190"><span class="numero">190</span><span><span class="nome">Polícia Militar</span><small>Perigo imediato</small></span><span class="ligar">Ligar <svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg></span></a></li>
+            <li><a class="tel" href="tel:100"><span class="numero">100</span><span><span class="nome">Disque Direitos Humanos</span><small>Denúncia de violência contra idosos</small></span><span class="ligar">Ligar <svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg></span></a></li>
+            <li><a class="tel" href="tel:188"><span class="numero">188</span><span><span class="nome">CVV</span><small>Apoio emocional</small></span><span class="ligar">Ligar <svg class="ic" aria-hidden="true"><use href="#i-tel"/></svg></span></a></li>
+          </ul>
+          <div class="cartao-rodape nao-imprimir">
+            <button class="btn btn-linha" id="imprimir" type="button"><svg class="ic" aria-hidden="true"><use href="#i-imprimir"/></svg> Imprimir este cartão</button>
+            <small>Só o cartão vai para a impressora.</small>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- DIREITOS -->
-    <section id="direitos">
+    <!-- 05 DIREITOS -->
+    <section id="direitos" aria-labelledby="t-direitos">
       <div class="container">
-        <div class="titulo-secao revelar">
-          <span class="etiqueta-secao">Estatuto da Pessoa Idosa</span>
-          <h2>Direitos da pessoa idosa</h2>
-          <p>Garantidos pela Lei nº 10.741/2003 para pessoas com 60 anos ou mais.</p>
-        </div>
-        <div class="direitos">
-          <div class="direito tilt revelar"><span class="check profundo" aria-hidden="true">✓</span><p><strong>Atendimento prioritário</strong> em serviços públicos e privados, bancos e comércio.</p></div>
-          <div class="direito tilt revelar"><span class="check profundo" aria-hidden="true">✓</span><p><strong>Saúde pelo SUS</strong>, incluindo medicamentos de uso contínuo e atendimento domiciliar quando necessário.</p></div>
-          <div class="direito tilt revelar"><span class="check profundo" aria-hidden="true">✓</span><p><strong>Transporte coletivo urbano gratuito</strong> a partir dos 65 anos.</p></div>
-          <div class="direito tilt revelar"><span class="check profundo" aria-hidden="true">✓</span><p><strong>Proteção contra violência</strong>, abandono, negligência e abuso financeiro.</p></div>
-        </div>
+        <header class="cab" data-revelar>
+          <span class="num">05</span>
+          <div>
+            <h2 id="t-direitos">Direitos da pessoa idosa</h2>
+            <p>Garantidos pelo Estatuto da Pessoa Idosa (Lei nº 10.741/2003) para pessoas com 60 anos ou mais.</p>
+          </div>
+        </header>
+        <ul class="direitos">
+          <li data-revelar style="--atraso:0"><strong>Atendimento prioritário</strong><span>Em serviços públicos e privados, bancos e comércio.</span></li>
+          <li data-revelar style="--atraso:1"><strong>Saúde pelo SUS</strong><span>Incluindo medicamentos de uso contínuo e atendimento domiciliar quando necessário.</span></li>
+          <li data-revelar style="--atraso:0"><strong>Transporte coletivo urbano gratuito</strong><span>A partir dos 65 anos.</span></li>
+          <li data-revelar style="--atraso:1"><strong>Proteção contra violência</strong><span>Abandono, negligência e abuso financeiro são crimes. Denuncie pelo Disque 100.</span></li>
+        </ul>
       </div>
     </section>
 
     <!-- GALERIA -->
-    <section class="alt" aria-labelledby="titulo-galeria">
+    <section class="galeria-secao" aria-labelledby="t-galeria">
       <div class="container">
-        <div class="titulo-secao revelar">
-          <span class="etiqueta-secao">Qualidade de vida</span>
-          <h2 id="titulo-galeria">Envelhecer com alegria</h2>
-          <p>Afeto, movimento e amizade também são saúde.</p>
-        </div>
+        <h2 class="galeria-titulo" id="t-galeria" data-revelar>Envelhecer com <em>alegria</em> também é saúde.</h2>
         <div class="galeria">
-          <figure class="tilt revelar">
-            <img src="imagens/abraco.webp" alt="Mãos de uma pessoa abraçando por trás um senhor idoso de barba branca, que segura as mãos dela" loading="lazy">
-            <figcaption>💚 Carinho e presença fazem diferença.</figcaption>
+          <figure>
+            <div class="foto" data-foto style="--atraso:0"><img src="imagens/abraco.webp" alt="Mãos de uma pessoa abraçando por trás um senhor idoso de barba branca, que segura as mãos dela" width="500" height="333" loading="lazy"></div>
+            <figcaption><b>Fig. 3</b>Carinho e presença fazem diferença.</figcaption>
           </figure>
-          <figure class="tilt revelar">
-            <img src="imagens/caminhada.webp" alt="Casal de idosos de mochila caminhando de mãos dadas pela rua" loading="lazy">
-            <figcaption>🚶 Caminhar juntos faz bem ao corpo.</figcaption>
+          <figure>
+            <div class="foto" data-foto style="--atraso:1"><img src="imagens/caminhada.webp" alt="Casal de idosos de mochila caminhando de mãos dadas pela rua" width="500" height="375" loading="lazy"></div>
+            <figcaption><b>Fig. 4</b>Caminhar juntos faz bem ao corpo.</figcaption>
           </figure>
-          <figure class="tilt revelar">
-            <img src="imagens/amigos.webp" alt="Quatro amigos idosos com óculos coloridos de festa tirando selfie no parque" loading="lazy">
-            <figcaption>😄 Boas risadas mantêm a mente ativa.</figcaption>
+          <figure>
+            <div class="foto" data-foto style="--atraso:2"><img src="imagens/amigos.webp" alt="Quatro amigos idosos com óculos coloridos de festa tirando selfie no parque" width="500" height="276" loading="lazy"></div>
+            <figcaption><b>Fig. 5</b>Boas risadas mantêm a mente ativa.</figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section aria-labelledby="titulo-faq">
+    <!-- 06 DÚVIDAS -->
+    <section class="duvidas" id="duvidas" aria-labelledby="t-duvidas">
       <div class="container">
-        <div class="titulo-secao revelar">
-          <span class="etiqueta-secao">Tire suas dúvidas</span>
-          <h2 id="titulo-faq">Perguntas frequentes</h2>
-        </div>
-        <div class="faq">
-          <details class="revelar">
-            <summary>Com que frequência o idoso deve ir ao médico?</summary>
-            <p>O ideal é fazer acompanhamento regular na Unidade Básica de Saúde (UBS), pelo menos uma vez ao ano, ou conforme orientação médica para quem tem doenças crônicas como pressão alta e diabetes.</p>
-          </details>
-          <details class="revelar">
-            <summary>Quais vacinas são indicadas para a terceira idade?</summary>
-            <p>Gripe (anual), COVID-19, pneumonia, tétano e outras conforme o calendário do Ministério da Saúde. Leve a caderneta de vacinação à UBS para conferir.</p>
-          </details>
-          <details class="revelar">
-            <summary>Como cuidar de quem cuida?</summary>
-            <p>O cuidador também precisa de descanso, apoio e momentos para si. Dividir tarefas com a família e buscar grupos de apoio ajuda a evitar a sobrecarga.</p>
-          </details>
-          <details class="revelar">
-            <summary>Suspeito de maus-tratos a um idoso. O que fazer?</summary>
-            <p>Denuncie pelo Disque 100. A ligação é gratuita e a denúncia pode ser anônima. Em caso de perigo imediato, ligue 190.</p>
-          </details>
+        <header class="cab" data-revelar>
+          <span class="num">06</span>
+          <div><h2 id="t-duvidas">Perguntas frequentes</h2></div>
+        </header>
+        <div class="faq" data-revelar>
+          <div class="pergunta">
+            <h3><button id="p1" aria-expanded="false" aria-controls="r1"><span>Com que frequência o idoso deve ir ao médico?</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="resposta" id="r1" role="region" aria-labelledby="p1"><div><p>O ideal é fazer acompanhamento regular na Unidade Básica de Saúde (UBS), pelo menos uma vez ao ano, ou conforme orientação médica para quem tem doenças crônicas como pressão alta e diabetes.</p></div></div>
+          </div>
+          <div class="pergunta">
+            <h3><button id="p2" aria-expanded="false" aria-controls="r2"><span>Quais vacinas são indicadas para a terceira idade?</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="resposta" id="r2" role="region" aria-labelledby="p2"><div><p>Gripe (anual), COVID-19, pneumonia, tétano e outras conforme o calendário do Ministério da Saúde. Leve a caderneta de vacinação à UBS para conferir.</p></div></div>
+          </div>
+          <div class="pergunta">
+            <h3><button id="p3" aria-expanded="false" aria-controls="r3"><span>Como cuidar de quem cuida?</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="resposta" id="r3" role="region" aria-labelledby="p3"><div><p>O cuidador também precisa de descanso, apoio e momentos para si. Dividir tarefas com a família e buscar grupos de apoio ajuda a evitar a sobrecarga.</p></div></div>
+          </div>
+          <div class="pergunta">
+            <h3><button id="p4" aria-expanded="false" aria-controls="r4"><span>Suspeito de maus-tratos a um idoso. O que fazer?</span><span class="mais" aria-hidden="true"></span></button></h3>
+            <div class="resposta" id="r4" role="region" aria-labelledby="p4"><div><p>Denuncie pelo Disque 100. A ligação é gratuita e a denúncia pode ser anônima. Em caso de perigo imediato, ligue 190.</p></div></div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- EQUIPE -->
-    <section class="equipe-secao" id="equipe">
+    <!-- 07 EQUIPE -->
+    <section id="equipe" aria-labelledby="t-equipe">
       <div class="container">
-        <div class="titulo-secao revelar">
-          <span class="etiqueta-secao">Nossa equipe</span>
-          <h2>Quem faz o projeto</h2>
-          <p>Projeto extensionista desenvolvido e coordenado por:</p>
-        </div>
+        <header class="cab" data-revelar>
+          <span class="num">07</span>
+          <div>
+            <h2 id="t-equipe">Quem faz o projeto</h2>
+            <p>Projeto extensionista desenvolvido e coordenado por:</p>
+          </div>
+        </header>
         <div class="equipe">
-          <div class="membro revelar">
-            <div class="capa" aria-hidden="true"></div>
-            <div class="anel">
-              <div class="avatar">EP<img src="imagens/eliton.webp" alt="Foto de Eliton de Sousa Pereira" style="object-position: center 22%;" onerror="this.remove()"></div>
-            </div>
+          <div class="membro">
+            <div class="foto" data-foto style="--atraso:0"><img src="imagens/eliton.webp" alt="Foto de Eliton de Sousa Pereira" width="532" height="708" style="object-position:center 22%" loading="lazy"></div>
             <h3>Eliton de Sousa Pereira</h3>
-            <span class="funcao">Idealizador e responsável</span>
+            <p>Idealizador e responsável</p>
           </div>
-          <div class="membro revelar">
-            <div class="capa" aria-hidden="true"></div>
-            <div class="anel">
-              <div class="avatar">GL<img src="imagens/guilherme.webp" alt="Foto de Guilherme Landin" style="object-position: center 18%;" onerror="this.remove()"></div>
-            </div>
+          <div class="membro">
+            <div class="foto" data-foto style="--atraso:1"><img src="imagens/guilherme.webp" alt="Foto de Guilherme Landin" width="621" height="801" style="object-position:center 18%" loading="lazy"></div>
             <h3>Guilherme Landin</h3>
-            <span class="funcao">Idealizador e responsável</span>
+            <p>Idealizador e responsável</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CONTATO -->
-    <section class="contato" id="contato">
-      <div class="container grade">
-        <div class="revelar">
-          <div class="titulo-secao esquerda">
-            <span class="etiqueta-secao">Contato</span>
-            <h2>Fale com a gente</h2>
-            <p>Tem dúvidas, sugestões ou quer participar das nossas ações? Envie uma mensagem.</p>
+    <!-- 08 CONTATO -->
+    <section class="contato" id="contato" aria-labelledby="t-contato">
+      <div class="container">
+        <header class="cab" data-revelar>
+          <span class="num">08</span>
+          <div>
+            <h2 id="t-contato">Fale com a gente</h2>
+            <p>Tem dúvidas, sugestões ou quer participar das nossas ações? Escreva para nós.</p>
           </div>
-          <div class="info-contato">
-            <p>📧 <a href="mailto:contato@viverbem.exemplo">contato@viverbem.exemplo</a></p>
-            <p>📍 Ações realizadas junto à comunidade local</p>
+        </header>
+        <div class="contato-grade">
+          <div class="contato-info" data-revelar>
+            <p>Ao tocar em <strong>“Escrever e-mail”</strong>, o aplicativo de e-mail do seu celular ou computador abre com a mensagem pronta. É só conferir e enviar.</p>
+            <p>Se preferir, escreva direto para <a id="linkEmail" href="mailto:contato@viverbem.exemplo">contato@viverbem.exemplo</a>.</p>
+            <p>As ações do projeto acontecem junto à comunidade local.</p>
           </div>
-        </div>
 
-        <form id="formContato" class="revelar" novalidate>
-          <div>
-            <label for="nome">Seu nome</label>
-            <input id="nome" name="nome" type="text" autocomplete="name" required>
-          </div>
-          <div>
-            <label for="email">E-mail ou telefone</label>
-            <input id="email" name="email" type="text" required>
-          </div>
-          <div>
-            <label for="assunto">Assunto</label>
-            <select id="assunto" name="assunto">
-              <option>Dúvida sobre cuidados</option>
-              <option>Quero participar</option>
-              <option>Sugestão</option>
-              <option>Outro</option>
-            </select>
-          </div>
-          <div>
-            <label for="mensagem">Mensagem</label>
-            <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
-          </div>
-          <button type="submit" class="btn btn-primario">Enviar mensagem</button>
-          <p style="font-size:.85rem;color:var(--texto-suave);margin-top:-6px">Ao enviar, você concorda com nossa <a href="privacidade.html">Política de Privacidade</a>.</p>
-          <p class="msg-ok" id="msgOk" role="status">Obrigado! Sua mensagem foi registrada. 💚</p>
-        </form>
+          <form id="formContato" novalidate data-revelar style="--atraso:1">
+            <div>
+              <label for="nome">Seu nome</label>
+              <input id="nome" name="nome" type="text" autocomplete="name" required>
+            </div>
+            <div>
+              <label for="retorno">Telefone ou e-mail para resposta</label>
+              <input id="retorno" name="retorno" type="text" required>
+            </div>
+            <div>
+              <label for="assunto">Assunto</label>
+              <select id="assunto" name="assunto">
+                <option>Dúvida sobre cuidados</option>
+                <option>Quero participar</option>
+                <option>Sugestão</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div>
+              <label for="mensagem">Mensagem</label>
+              <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-verde">Escrever e-mail <svg class="ic seta" aria-hidden="true"><use href="#i-seta"/></svg></button>
+            <p class="nota-form">Nada é guardado neste site. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p>
+          </form>
+        </div>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <div class="grade">
-        <div class="marca">
-          <span class="logo-3d" aria-hidden="true">
-            <span class="logo-cubo"><svg><use href="#planta"/></svg></span>
-            <span class="faisca s1"></span><span class="faisca s2"></span>
-          </span>
-          <div>
-            <strong style="font-size:1.3rem;">Viver Bem</strong>
-            <p>Cuidado na Terceira Idade · Projeto Extensionista</p>
-            <p>Eliton de Sousa Pereira e Guilherme Landin</p>
-          </div>
-        </div>
+      <div class="rodape-grade">
         <div>
-          <p><a href="#cuidados">Cuidados</a> · <a href="#telefones">Telefones</a> · <a href="#direitos">Direitos</a> · <a href="#contato">Contato</a> · <a href="privacidade.html">Política de Privacidade</a></p>
+          <a href="#inicio" class="marca"><svg aria-hidden="true"><use href="#i-folha"/></svg><span>Viver <em>Bem</em></span></a>
+          <p>Cuidado na terceira idade · Projeto extensionista</p>
+          <p>Eliton de Sousa Pereira e Guilherme Landin</p>
         </div>
+        <nav aria-label="Rodapé">
+          <a href="#cuidados">Cuidados</a>
+          <a href="#telefones">Telefones</a>
+          <a href="#direitos">Direitos</a>
+          <a href="#contato">Contato</a>
+          <a href="privacidade.html">Política de Privacidade</a>
+        </nav>
       </div>
-      <p class="aviso">As informações deste site têm caráter educativo e não substituem a consulta com profissionais de saúde. Tratamos os dados do formulário conforme a <a href="privacidade.html">Política de Privacidade</a> (LGPD); este site não usa cookies de rastreamento. © <span id="ano"></span> Viver Bem.</p>
+      <p class="aviso">As informações deste site têm caráter educativo e não substituem a consulta com profissionais de saúde. Este site não usa cookies de rastreamento. © <span id="ano"></span> Viver Bem.</p>
     </div>
   </footer>
 
-  <button class="voltar-topo" id="topo" aria-label="Voltar ao topo">↑</button>
+  <button class="voltar-topo" id="voltarTopo" aria-label="Voltar ao topo"><svg class="ic" aria-hidden="true"><use href="#i-cima"/></svg></button>
+  <div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use id="toastIcone" href="#i-ok"/></svg><span id="toastTexto"></span></div>
+
   <script>
-    const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // TROQUE pelo e-mail real do projeto: é para ele que o formulário escreve.
+    const EMAIL_CONTATO = 'contato@viverbem.exemplo';
 
-    // Ajuste do tamanho da letra (acessibilidade)
     const raiz = document.documentElement;
-    let tamanho = 19;
-    const aplicar = () => raiz.style.setProperty('--base', tamanho + 'px');
-    document.getElementById('aumentar').onclick = () => { if (tamanho < 26) { tamanho += 2; aplicar(); } };
-    document.getElementById('diminuir').onclick = () => { if (tamanho > 15) { tamanho -= 2; aplicar(); } };
+    const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Menu no celular
+    // ---------- Tamanho da letra (lembrado entre visitas) ----------
+    let tamanho = Number(localStorage.getItem('viverbem-letra')) || 20;
+    const aplicarLetra = () => {
+      raiz.style.setProperty('--base', tamanho + 'px');
+      localStorage.setItem('viverbem-letra', tamanho);
+      window.dispatchEvent(new Event('letra'));
+    };
+    aplicarLetra();
+    document.getElementById('aumentar').onclick = () => { if (tamanho < 28) { tamanho += 2; aplicarLetra(); } };
+    document.getElementById('diminuir').onclick = () => { if (tamanho > 16) { tamanho -= 2; aplicarLetra(); } };
+
+    // ---------- Menu no celular ----------
     const menu = document.getElementById('menu');
     const menuBtn = document.getElementById('menuBtn');
+    const fecharMenu = () => { menu.classList.remove('aberto'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Abrir menu'); };
     menuBtn.onclick = () => {
       const aberto = menu.classList.toggle('aberto');
       menuBtn.setAttribute('aria-expanded', aberto);
+      menuBtn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
     };
-    menu.querySelectorAll('a').forEach(a => a.onclick = () => {
-      menu.classList.remove('aberto');
-      menuBtn.setAttribute('aria-expanded', false);
-    });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', fecharMenu));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('aberto')) { fecharMenu(); menuBtn.focus(); } });
 
-    // Barra de progresso e botão voltar ao topo
-    const topo = document.getElementById('topo');
-    const progresso = document.getElementById('progresso');
-    window.addEventListener('scroll', () => {
-      const total = document.documentElement.scrollHeight - window.innerHeight;
-      progresso.style.width = (total > 0 ? window.scrollY / total * 100 : 0) + '%';
-      topo.style.display = window.scrollY > 600 ? 'block' : 'none';
-    });
-    topo.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    // ---------- Rolagem: borda do topo e botão voltar ----------
+    const voltarTopo = document.getElementById('voltarTopo');
+    const aoRolar = () => {
+      const y = window.scrollY;
+      raiz.classList.toggle('rolou', y > 8);
+      voltarTopo.classList.toggle('mostrar', y > 900);
+    };
+    window.addEventListener('scroll', aoRolar, { passive: true });
+    aoRolar();
+    voltarTopo.onclick = () => { window.scrollTo({ top: 0, behavior: semMovimento ? 'auto' : 'smooth' }); document.querySelector('.marca').focus({ preventScroll: true }); };
 
-    // Elementos aparecem ao rolar a página
-    const revelar = document.querySelectorAll('.revelar');
-    if ('IntersectionObserver' in window) {
-      const obs = new IntersectionObserver(entradas => {
-        entradas.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); }
+    // ---------- Título do topo entra linha a linha ----------
+    requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('heroGrade').classList.add('hero-pronto')));
+
+    // ---------- Vídeo do topo: troca de cena, pausa, fora da tela ----------
+    const filme = document.getElementById('filme');
+    if (filme) {
+      const cenas = [...filme.querySelectorAll('.cena')];
+      const barras = [...filme.querySelectorAll('.filme-barras button')];
+      const btnPlay = document.getElementById('filmePlay');
+      const status = document.getElementById('filmeStatus');
+      let atual = 0;
+      let pausado = false;
+
+      const mostrar = i => {
+        const n = (i + cenas.length) % cenas.length;
+        cenas.forEach((c, j) => {
+          c.classList.toggle('saindo', j === atual && j !== n);
+          c.classList.toggle('ativa', j === n);
+          if (j === n) c.removeAttribute('aria-hidden'); else c.setAttribute('aria-hidden', 'true');
         });
-      }, { threshold: 0.12 });
-      revelar.forEach((el, i) => { el.style.transitionDelay = (i % 3) * 0.1 + 's'; obs.observe(el); });
-    } else {
-      revelar.forEach(el => el.classList.add('visivel'));
-    }
-
-    // Inclinação 3D dos cartões ao passar o mouse
-    if (!reduzirMovimento && window.matchMedia('(hover: hover)').matches) {
-      document.querySelectorAll('.tilt').forEach(el => {
-        el.addEventListener('pointermove', e => {
-          const r = el.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5;
-          const y = (e.clientY - r.top) / r.height - 0.5;
-          el.style.transitionDelay = '0s';
-          el.style.transform = `rotateY(${x * 14}deg) rotateX(${-y * 14}deg) translateY(-6px)`;
-          el.style.boxShadow = `${-x * 24}px ${20 - y * 12}px 40px rgba(19,58,42,.22)`;
+        barras.forEach((b, j) => {
+          b.classList.remove('ativa');
+          b.classList.toggle('feita', j < n);
+          if (j === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
         });
-        el.addEventListener('pointerleave', () => { el.style.transform = ''; el.style.boxShadow = ''; });
-      });
-    }
+        void barras[n].offsetWidth; // reinicia a barra de progresso
+        barras[n].classList.add('ativa');
+        atual = n;
+        status.textContent = `Cena ${n + 1} de ${cenas.length} · ${cenas[n].dataset.tema}`;
+      };
 
-    // Cartões do topo acompanham o mouse em 3D
-    const pilha = document.getElementById('pilha');
-    const hero = document.getElementById('inicio');
-    if (!reduzirMovimento && window.matchMedia('(hover: hover)').matches && pilha) {
-      hero.addEventListener('pointermove', e => {
-        const r = hero.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width - 0.5;
-        const y = (e.clientY - r.top) / r.height - 0.5;
-        pilha.style.transform = `rotateY(${-18 + x * 16}deg) rotateX(${8 - y * 10}deg)`;
-      });
-      hero.addEventListener('pointerleave', () => { pilha.style.transform = ''; });
-    }
+      const definirPausa = valor => {
+        pausado = valor;
+        filme.classList.toggle('pausado', pausado);
+        btnPlay.setAttribute('aria-label', pausado ? 'Continuar o vídeo' : 'Pausar o vídeo');
+        btnPlay.querySelector('use').setAttribute('href', pausado ? '#i-play' : '#i-pausa');
+        document.getElementById('filmePlayTexto').textContent = pausado ? 'Continuar' : 'Pausar';
+      };
 
-    // Folhas caindo no topo
-    const folhas = document.getElementById('folhas');
-    if (!reduzirMovimento && folhas) {
-      const cores = [['#c6e86a', '#5bb544'], ['#9fd14b', '#2f9a45'], ['#ffd45c', '#9fd14b'], ['#7fcf5a', '#23903f']];
-      for (let i = 0; i < 14; i++) {
-        const f = document.createElement('span');
-        const [c1, c2] = cores[i % cores.length];
-        f.className = 'folha-cai';
-        f.style.cssText = `left:${Math.random() * 100}%; --t:${14 + Math.random() * 16}px; --c1:${c1}; --c2:${c2};` +
-          `--d:${9 + Math.random() * 8}s; --atraso:${-Math.random() * 16}s; --deriva:${(Math.random() - 0.3) * 260}px;`;
-        folhas.appendChild(f);
+      filme.addEventListener('animationend', e => { if (e.animationName === 'encher') mostrar(atual + 1); });
+      barras.forEach((b, j) => b.addEventListener('click', () => mostrar(j)));
+      document.getElementById('filmeAnt').onclick = () => mostrar(atual - 1);
+      document.getElementById('filmeProx').onclick = () => mostrar(atual + 1);
+      btnPlay.onclick = () => definirPausa(!pausado);
+
+      // Para sozinho quando sai da tela ou quando a aba fica escondida
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([e]) => filme.classList.toggle('fora', !e.isIntersecting)).observe(filme);
       }
+      document.addEventListener('visibilitychange', () => filme.classList.toggle('oculto', document.hidden));
+
+      // Quem pediu menos movimento: sem reprodução automática, só as setas
+      if (semMovimento) btnPlay.hidden = true;
     }
 
-    // Formulário (sem servidor: apenas confirma na tela)
+    // ---------- Revelar blocos ao rolar (uma vez) ----------
+    const revelaveis = document.querySelectorAll('[data-revelar], [data-foto]');
+    if ('IntersectionObserver' in window && !semMovimento) {
+      const obs = new IntersectionObserver(entradas => {
+        entradas.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visivel'); obs.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+      revelaveis.forEach(el => obs.observe(el));
+    } else {
+      revelaveis.forEach(el => el.classList.add('visivel'));
+    }
+
+    // ---------- Menu marca a seção atual ----------
+    const linksMenu = [...menu.querySelectorAll('a')];
+    if ('IntersectionObserver' in window) {
+      const spy = new IntersectionObserver(entradas => {
+        entradas.forEach(e => {
+          if (!e.isIntersecting) return;
+          linksMenu.forEach(a => {
+            const atual = a.getAttribute('href') === '#' + e.target.id;
+            a.classList.toggle('atual', atual);
+            if (atual) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+          });
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      linksMenu.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) spy.observe(s); });
+    }
+
+    // ---------- Abas de cuidados com indicador deslizante ----------
+    const lista = document.querySelector('.abas-lista');
+    const abas = [...lista.querySelectorAll('[role="tab"]')];
+    const indicador = lista.querySelector('.abas-indicador');
+    const paineis = abas.map(a => document.getElementById(a.getAttribute('aria-controls')));
+    const moverIndicador = aba => {
+      indicador.style.width = aba.offsetWidth + 'px';
+      indicador.style.transform = `translateX(${aba.offsetLeft}px)`;
+    };
+    const selecionar = (i, focar) => {
+      abas.forEach((a, j) => {
+        const sel = i === j;
+        a.setAttribute('aria-selected', sel);
+        a.tabIndex = sel ? 0 : -1;
+        paineis[j].hidden = !sel;
+      });
+      paineis[i].classList.remove('entrando');
+      void paineis[i].offsetWidth;
+      paineis[i].classList.add('entrando');
+      moverIndicador(abas[i]);
+      if (focar) abas[i].focus();
+      abas[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: semMovimento ? 'auto' : 'smooth' });
+    };
+    abas.forEach((a, i) => {
+      a.addEventListener('click', () => selecionar(i));
+      a.addEventListener('keydown', e => {
+        const mapa = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: abas.length - 1 };
+        if (!(e.key in mapa)) return;
+        e.preventDefault();
+        selecionar((mapa[e.key] + abas.length) % abas.length, true);
+      });
+    });
+    paineis.forEach((p, j) => { p.hidden = j !== 0; });
+    const reposicionar = () => moverIndicador(abas.find(a => a.getAttribute('aria-selected') === 'true'));
+    reposicionar();
+    requestAnimationFrame(() => lista.classList.add('pronta'));
+    window.addEventListener('resize', reposicionar);
+    window.addEventListener('letra', reposicionar);
+    if (document.fonts) document.fonts.ready.then(reposicionar);
+
+    // ---------- Perguntas frequentes ----------
+    document.querySelectorAll('.pergunta button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.pergunta');
+        const aberta = item.classList.toggle('aberta');
+        btn.setAttribute('aria-expanded', aberta);
+      });
+    });
+
+    // ---------- Imprimir só o cartão de telefones ----------
+    document.getElementById('imprimir').onclick = () => {
+      raiz.classList.add('imprimir-cartao');
+      window.print();
+    };
+    window.addEventListener('afterprint', () => raiz.classList.remove('imprimir-cartao'));
+
+    // ---------- Aviso (toast) ----------
+    const toast = document.getElementById('toast');
+    let toastTempo;
+    const avisar = (texto, erro = false) => {
+      document.getElementById('toastTexto').textContent = texto;
+      document.getElementById('toastIcone').setAttribute('href', erro ? '#i-atencao' : '#i-ok');
+      toast.classList.toggle('erro', erro);
+      toast.classList.add('mostrar');
+      clearTimeout(toastTempo);
+      toastTempo = setTimeout(() => toast.classList.remove('mostrar'), 5000);
+    };
+
+    // ---------- Formulário: monta um e-mail (sem servidor, nada é guardado) ----------
+    const linkEmail = document.getElementById('linkEmail');
+    linkEmail.href = 'mailto:' + EMAIL_CONTATO;
+    linkEmail.textContent = EMAIL_CONTATO;
+
     document.getElementById('formContato').addEventListener('submit', e => {
       e.preventDefault();
       const form = e.target;
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      document.getElementById('msgOk').style.display = 'block';
-      form.reset();
+      let primeiroErro = null;
+      form.querySelectorAll('[required]').forEach(campo => {
+        const caixa = campo.parentElement;
+        caixa.classList.remove('campo-erro');
+        if (!campo.value.trim()) {
+          void caixa.offsetWidth;
+          caixa.classList.add('campo-erro');
+          primeiroErro = primeiroErro || campo;
+        }
+      });
+      if (primeiroErro) { primeiroErro.focus(); avisar('Preencha os campos marcados, por favor.', true); return; }
+
+      const d = Object.fromEntries(new FormData(form));
+      const corpo = `${d.mensagem}\n\n—\nNome: ${d.nome}\nResposta para: ${d.retorno}`;
+      window.location.href = `mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent('[Viver Bem] ' + d.assunto)}&body=${encodeURIComponent(corpo)}`;
+      avisar('Abrindo seu aplicativo de e-mail com a mensagem pronta.');
     });
+    document.querySelectorAll('#formContato [required]').forEach(c => c.addEventListener('input', () => c.parentElement.classList.remove('campo-erro')));
 
     document.getElementById('ano').textContent = new Date().getFullYear();
   </script>

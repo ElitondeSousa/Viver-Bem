@@ -5,56 +5,90 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Política de Privacidade – Viver Bem</title>
   <meta name="description" content="Política de Privacidade do site Viver Bem, conforme a LGPD.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; base-uri 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 40V14' stroke='%2314876a' stroke-width='3' fill='none'/%3E%3Cpath d='M32 32C23 33 14 27 13 17C23 16 31 22 32 32Z' fill='%2323903f'/%3E%3Cpath d='M32 26C41 27 50 20 51 10C41 9 33 16 32 26Z' fill='%232fa84f'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%232d5a3d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 29V14'/%3E%3Cpath d='M16 19c-6 0-10-4-10-10 6 0 10 4 10 10z'/%3E%3Cpath d='M16 14c0-6 4-10 10-10 0 6-4 10-10 10z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&display=swap">
   <style>
-    :root { --primaria:#23903f; --primaria-escura:#1a6f30; --noite:#133a2a; --texto:#18321f; --suave:#4b6352; --fundo:#f6fbf1; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Nunito",Arial,sans-serif; color:var(--texto); background:var(--fundo); line-height:1.7; }
-    .wrap { width:min(820px, 100% - 32px); margin:0 auto; padding:40px 0 64px; }
-    a { color:var(--primaria-escura); }
-    h1 { color:var(--noite); font-size:clamp(1.8rem,4vw,2.4rem); margin-bottom:8px; }
-    h2 { color:var(--primaria-escura); font-size:1.2rem; margin:28px 0 8px; }
-    p, li { color:var(--texto); margin-bottom:10px; }
-    ul { padding-left:22px; }
-    .data { color:var(--suave); font-size:.9rem; margin-bottom:24px; }
-    .voltar { display:inline-block; margin-bottom:24px; font-weight:800; text-decoration:none; }
-    .box { background:#fff; border:1px solid #dcecd1; border-radius:18px; padding:28px; box-shadow:0 10px 30px rgba(19,58,42,.08); }
-    footer { color:var(--suave); font-size:.9rem; margin-top:28px; text-align:center; }
+    :root {
+      --papel: #f4eee2; --cartao: #fbf8f2; --tinta: #1d2620; --tinta-2: #4f554b; --linha: rgba(29, 38, 32, .18);
+      --verde: #2d5a3d; --terracota: #a8431f;
+      --serif: "Literata", Georgia, serif; --sans: "Atkinson Hyperlegible", Verdana, Arial, sans-serif;
+      --base: 20px;
+      --ease-saida: cubic-bezier(.22, 1, .36, 1); --ease-meio: cubic-bezier(.65, 0, .35, 1);
+    }
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation: vt-sai 280ms var(--ease-meio) both; }
+    ::view-transition-new(root) { animation: vt-entra 600ms var(--ease-saida) both; }
+    @keyframes vt-sai { to { opacity: 0; transform: translateY(-8px); } }
+    @keyframes vt-entra { from { opacity: 0; transform: translateY(12px); } }
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: var(--base); }
+    body { font-family: var(--sans); color: var(--tinta); background: var(--papel); line-height: 1.65; }
+    a { color: var(--verde); text-underline-offset: .18em; }
+    :focus-visible { outline: 3px solid var(--terracota); outline-offset: 3px; }
+    .wrap { width: min(760px, 100% - 32px); margin: 0 auto; padding: 28px 0 72px; }
+
+    .topo { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--tinta); margin-bottom: 48px; }
+    .marca { display: inline-flex; align-items: center; gap: 10px; color: var(--tinta); text-decoration: none; font: 600 1.3rem/1 var(--serif); letter-spacing: -.02em; view-transition-name: marca; }
+    .marca svg { width: 28px; height: 28px; color: var(--verde); }
+    .marca em { font-style: italic; font-weight: 500; color: var(--verde); }
+    .voltar { font-weight: 700; display: inline-flex; min-height: 48px; align-items: center; }
+
+    h1 { font: 500 clamp(2.2rem, 6vw, 3.4rem)/1.05 var(--serif); letter-spacing: -.025em; margin-bottom: 12px; }
+    .data { color: var(--tinta-2); margin-bottom: 40px; }
+    h2 { font: 600 1.35rem/1.25 var(--serif); margin: 40px 0 10px; padding-top: 16px; border-top: 1px solid var(--linha); display: flex; gap: 14px; }
+    h2 span { font-style: italic; font-weight: 400; color: var(--terracota); }
+    p, li { margin-bottom: 12px; }
+    ul { padding-left: 24px; }
+    footer { color: var(--tinta-2); font-size: .9rem; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--tinta); }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <a class="voltar" href="index.html">← Voltar ao site</a>
-    <div class="box">
+    <div class="topo">
+      <a class="marca" href="index.html" aria-label="Viver Bem, página inicial">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 29V14"/><path d="M16 19c-6 0-10-4-10-10 6 0 10 4 10 10z"/><path d="M16 14c0-6 4-10 10-10 0 6-4 10-10 10z"/></g></svg>
+        <span>Viver <em>Bem</em></span>
+      </a>
+      <a class="voltar" href="index.html">← Voltar ao site</a>
+    </div>
+
+    <main>
       <h1>Política de Privacidade</h1>
       <p class="data">Projeto Viver Bem · em conformidade com a LGPD (Lei nº 13.709/2018)</p>
 
       <p>Esta política explica como o site <strong>Viver Bem</strong> trata as informações de quem o utiliza. O projeto tem fim educativo e sem finalidade comercial.</p>
 
-      <h2>1. Quais dados coletamos</h2>
-      <p>Coletamos apenas os dados que você escolhe informar no formulário de contato:</p>
+      <h2><span>1</span>Quais dados coletamos</h2>
+      <p>Este site não guarda nenhum dado. O formulário de contato apenas monta uma mensagem de e-mail com o que você escreveu:</p>
       <ul>
         <li><strong>Nome</strong>;</li>
-        <li><strong>E-mail ou telefone</strong>;</li>
+        <li><strong>Telefone ou e-mail para resposta</strong>;</li>
         <li><strong>Assunto e mensagem</strong>.</li>
       </ul>
       <p>Não coletamos dados sensíveis nem informações de navegação para fins de rastreamento.</p>
 
-      <h2>2. Como usamos os dados</h2>
-      <p>Os dados do formulário são usados <strong>exclusivamente para responder ao seu contato</strong>. Não vendemos, alugamos nem compartilhamos esses dados com terceiros.</p>
-      <p>Atualmente o formulário funciona apenas no seu navegador e <strong>não transmite as informações a servidores externos</strong>; caso isso mude, esta política será atualizada.</p>
+      <h2><span>2</span>Como usamos os dados</h2>
+      <p>Ao tocar em “Escrever e-mail”, o seu próprio aplicativo de e-mail abre com a mensagem pronta. Ela só é enviada se você confirmar o envio nesse aplicativo. Nada passa por servidores deste site.</p>
+      <p>As mensagens que recebemos são usadas <strong>exclusivamente para responder ao seu contato</strong>. Não vendemos, alugamos nem compartilhamos esses dados com terceiros.</p>
 
-      <h2>3. Cookies</h2>
-      <p>Este site <strong>não utiliza cookies de rastreamento, análise ou publicidade</strong>. As fontes de texto são carregadas do Google Fonts apenas para exibição.</p>
+      <h2><span>3</span>Cookies e armazenamento</h2>
+      <p>Este site <strong>não utiliza cookies de rastreamento, análise ou publicidade</strong>. O tamanho de letra que você escolhe fica salvo apenas no seu navegador, para a próxima visita. As fontes de texto são carregadas do Google Fonts apenas para exibição.</p>
 
-      <h2>4. Seus direitos (LGPD)</h2>
-      <p>Você pode, a qualquer momento, solicitar acesso, correção ou exclusão dos dados que nos enviou, além de retirar o consentimento. Para isso, use o contato abaixo.</p>
+      <h2><span>4</span>Seus direitos (LGPD)</h2>
+      <p>Você pode, a qualquer momento, solicitar acesso, correção ou exclusão dos dados que nos enviou por e-mail, além de retirar o consentimento. Para isso, use o contato abaixo.</p>
 
-      <h2>5. Contato</h2>
+      <h2><span>5</span>Contato</h2>
       <p>Dúvidas sobre esta política ou sobre seus dados: <a href="mailto:contato@viverbem.exemplo">contato@viverbem.exemplo</a>.</p>
-    </div>
+    </main>
+
     <footer>© <span id="ano"></span> Viver Bem · Eliton de Sousa Pereira e Guilherme Landin</footer>
   </div>
   <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>

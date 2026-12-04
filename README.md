@@ -62,17 +62,19 @@ O envelhecimento da população traz desafios para as famílias e para quem cuid
 | **Cuidados no dia a dia** | Alimentação, hidratação, atividade física, medicamentos, prevenção de quedas e saúde mental |
 | **Proteja-se de golpes** | Dicas de segurança com celular, cartão, Pix e mensagens suspeitas |
 | **Sinais de alerta** | Quando procurar atendimento médico com urgência |
-| **Telefones úteis** | SAMU (192), Bombeiros (193), Disque 100 e CVV (188), com ligação direta pelo celular |
+| **Telefones úteis** | SAMU (192), Bombeiros (193), Polícia (190), Disque 100 e CVV (188), com ligação direta pelo celular e um cartão para imprimir e prender na geladeira |
 | **Direitos da pessoa idosa** | Principais garantias do Estatuto da Pessoa Idosa |
 | **Envelhecer com alegria** | Galeria sobre convivência, movimento e bem-estar |
 | **Perguntas frequentes** | Consultas, vacinas, cuidado com o cuidador e denúncia de maus-tratos |
-| **Contato** | Formulário e e-mail para dúvidas e sugestões |
+| **Contato** | Formulário que abre o aplicativo de e-mail com a mensagem pronta (nada é guardado no site) |
 
 ## ♿ Acessibilidade
 
 Como o público principal é a terceira idade, o site foi pensado para ser fácil de ler e de usar:
 
-- **Letras grandes** e botões **A+ / A−** para aumentar ou diminuir o texto
+- **Letras grandes** e botões **A+ / A−** para aumentar ou diminuir o texto (a escolha fica salva para a próxima visita)
+- Fonte **Atkinson Hyperlegible**, criada para pessoas com baixa visão
+- **Telefones de emergência sempre visíveis** no topo da página
 - **Alto contraste** entre texto e fundo
 - **Botões e áreas de toque grandes**
 - **Navegação por teclado** e link "Pular para o conteúdo"
